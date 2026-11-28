@@ -29,8 +29,8 @@ sys.path.insert(0, str(REPO / "tools"))
 from docx_style_policy import STORY_PATTERN, audit_docx, format_file
 
 RELEASE = REPO / "release"
-WORK_NAME = "EVT_R10_RC2"
-PACKAGE_NAME = "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28"
+WORK_NAME = "EVT_R10_RC3"
+PACKAGE_NAME = "EVT_GSN_R10_24V_v2.3.2_RC3_2026-11-28"
 WORK_ROOT = RELEASE / WORK_NAME
 DOWNLOADS = RELEASE / "downloads"
 ZIP_PATH = DOWNLOADS / f"{PACKAGE_NAME}.zip"
@@ -143,7 +143,7 @@ def normalize_staged_documents() -> dict[str, int]:
     }
     for path in sorted(WORK_ROOT.rglob("*.docx")):
         temporary = path.with_suffix(".formatted.docx")
-        format_file(path, temporary, version="2.3.1")
+        format_file(path, temporary, version="2.3.2")
         temporary.replace(path)
         stats["docx_files"] += 1
         stats["docx_object_term_replacements"] += rewrite_docx_object_term(path)
@@ -703,7 +703,7 @@ def prepare() -> None:
     copy_tree(PREVIOUS / "09_Исходный_код_общей_части", WORK_ROOT / "09_Исходный_код_общей_части", exclude=(r"(^|/)build(/|$)", r"\.git"))
     copy_tree(PREVIOUS / "10_Контроль_качества", WORK_ROOT / "10_Контроль_качества" / "Справочно_R9")
 
-    docx_path = WORK_ROOT / "01_Заявка_фабрике" / "Задание_фабрике_DFM_EVT_R10_3_66_RC2.docx"
+    docx_path = WORK_ROOT / "01_Заявка_фабрике" / "Задание_фабрике_DFM_EVT_R10_3_66_RC3.docx"
     build_factory_docx(docx_path)
 
     readme = "ПОЛНЫЙ КОМПЛЕКТ EVT R10.3.66\n\n"
