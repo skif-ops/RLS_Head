@@ -1,0 +1,132 @@
+{
+  "schema": "EVT-SOFTWARE-PACKAGE-MANIFEST-REFRESH-001",
+  "package": "03_TARGET_STATE_телеметрия",
+  "prepared_local": "2026-11-29T13:44:16+03:00",
+  "files": [
+    {
+      "path": "01_Спецификация/Интерфейс_TARGET_STATE_v1.0.0.docx",
+      "size_bytes": 46227,
+      "sha256": "1C58C28CEDE2E4238EE6F7367164B7C83766602ED48B22D4066B784E8F0F5DA8"
+    },
+    {
+      "path": "01_Спецификация/Интерфейс_TARGET_STATE_v1.0.0.pdf",
+      "size_bytes": 267457,
+      "sha256": "76E19079BE174B549245635E31D55F6D58C7D0CD6756449504C1E9DE7A7F2777"
+    },
+    {
+      "path": "02_Исходный_код/CMakeLists.txt",
+      "size_bytes": 776,
+      "sha256": "191496F176E192D95D7B0D82E4A665214F68021F9E2703E2B68F485E37842BD7"
+    },
+    {
+      "path": "02_Исходный_код/config/evt_carrier_firmware_v1.json",
+      "size_bytes": 1512,
+      "sha256": "1C91453502C40C88DF8748E0424D62A3EB2E7904F53135E865E74F6ABB549084"
+    },
+    {
+      "path": "02_Исходный_код/include/rls/hil_r1.h",
+      "size_bytes": 7497,
+      "sha256": "4F7CE16BF25C0EF8C0D4534E4C23638AE53860311C5365F84EEFC30DEA03A3FF"
+    },
+    {
+      "path": "02_Исходный_код/src/hil_r1.c",
+      "size_bytes": 31853,
+      "sha256": "AD23FC9108ECAE314BBCE09375E3C87AA6B45683973891747CBD738EA805AC40"
+    },
+    {
+      "path": "02_Исходный_код/tests/python/run_tests.py",
+      "size_bytes": 597,
+      "sha256": "23275E8F7CC9B426C0331932CBD5CAE2D9AA3BF54926E2DA830E2AE0969C9F7A"
+    },
+    {
+      "path": "02_Исходный_код/tests/python/test_protocol.py",
+      "size_bytes": 1816,
+      "sha256": "317A07E43E3DD891421E6B42E100BA9F1EBB0DC24262A95C7E458329976A9696"
+    },
+    {
+      "path": "02_Исходный_код/tests/test_hil_r1.c",
+      "size_bytes": 19200,
+      "sha256": "67BF3C4B3C0F9E4436E1101A1CBEA9173F77E854CB57DDFB4C9A63FE384D000E"
+    },
+    {
+      "path": "02_Исходный_код/tools/hil_host/__init__.py",
+      "size_bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "02_Исходный_код/tools/hil_host/__pycache__/__init__.cpython-312.pyc",
+      "size_bytes": 264,
+      "sha256": "9263CC904663484895522E112A5B36AC1964919A5EE8F6F6055829795B070562"
+    },
+    {
+      "path": "02_Исходный_код/tools/hil_host/__pycache__/protocol.cpython-312.pyc",
+      "size_bytes": 3997,
+      "sha256": "8AAFE45F2E34E9AC180837A0B69C37DC0F4DCA57E56D823BF83A75D5C736AB3A"
+    },
+    {
+      "path": "02_Исходный_код/tools/hil_host/__pycache__/targetstate.cpython-312.pyc",
+      "size_bytes": 4640,
+      "sha256": "27F030F49CCDA83DE2A646E9AFF8F8C77924A4CA78F5F798374F0DDFA0331741"
+    },
+    {
+      "path": "02_Исходный_код/tools/hil_host/protocol.py",
+      "size_bytes": 3007,
+      "sha256": "DD5417C7CFC2421B43E0D4C725315ED134405DB1AFA86C308CE72C686E5E7FB5"
+    },
+    {
+      "path": "02_Исходный_код/tools/hil_host/targetstate.py",
+      "size_bytes": 3921,
+      "sha256": "560A64D9B21C5D01E8C10935B83F999E598EB4A493B75E6C8245BBBDB6913583"
+    },
+    {
+      "path": "03_Машинные_контракты/targetstate_v1_contract.json",
+      "size_bytes": 6143,
+      "sha256": "999488A7A3635EA8EB7B0F47DE23C5687F5A8B7139193A511195496BFBE94BD7"
+    },
+    {
+      "path": "04_Проверки/targetstate_example.bin",
+      "size_bytes": 200,
+      "sha256": "87E5976FC45A52522A29D31D4A8F643991B6A181FEE8E1B7C9466B8A59077772"
+    },
+    {
+      "path": "04_Проверки/test_hil_r1.exe",
+      "size_bytes": 51712,
+      "sha256": "54F2709CFB9AEC2E2B45F99186138D5B5C3858FC4C714F82AAEDB2A21E6C33C3"
+    },
+    {
+      "path": "04_Проверки/verify_tracking_only.py",
+      "size_bytes": 6458,
+      "sha256": "59117BD42B4CFDBEF1E1E4F8B7D8A28B41002B64B93A99664F225689E74E494D"
+    },
+    {
+      "path": "04_Проверки/Журнал_C_тестов.txt",
+      "size_bytes": 369,
+      "sha256": "47432C7673C68D53A4F585698726971410D71F13852E0B8B9C34D048BA7B8E85"
+    },
+    {
+      "path": "04_Проверки/Журнал_Python_тестов.txt",
+      "size_bytes": 205,
+      "sha256": "D342BCAB25CB2D91C81D84C0447A70AEAE8228F38EF37FB07BAD3206A16BF470"
+    },
+    {
+      "path": "04_Проверки/Проверка_DOCX.json",
+      "size_bytes": 316,
+      "sha256": "8892EC3BDC2AD3036ECD1AB792EF37994C2086B9012E0C9D43901F2B667ED171"
+    },
+    {
+      "path": "04_Проверки/Проверка_телеметрического_интерфейса.json",
+      "size_bytes": 1150,
+      "sha256": "DDCD0C5A8206774F57534629E1967AFB432C3F17E06219F23781A6305516811D"
+    },
+    {
+      "path": "04_Проверки/Сводка_тестов.json",
+      "size_bytes": 695,
+      "sha256": "E0D6628F1CD26CF97B3033B4D6C5AB0AC2C971AD5798D06C5B28E24F7ECDCAFF"
+    },
+    {
+      "path": "README.txt",
+      "size_bytes": 1065,
+      "sha256": "0215F6470FC1001EA7A1A2D1AD70EBA1F9FFED39AB588DFEAC94DF0EDEE1EE9B"
+    }
+  ]
+}

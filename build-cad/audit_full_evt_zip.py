@@ -34,6 +34,20 @@ TEXT_SUFFIXES = {
     ".ini",
 }
 
+OBSOLETE_DOCX_TEXT = (
+    "0.7.232",
+    "восемь медных слоев",
+    "Проверенного проектного образа AWR2944P",
+    "Нужны оценка",
+    "выдавать корректирующее управляющее воздействие",
+    "пригоден для последующего преобразования STM32 в команду",
+    "LKZ AJHVBHJDFYBZ",
+    "AJHVBHJDFYBZ",
+    "Пока образ не подготовлен",
+    "20 из 20 тестов",
+    "Проектный образ приложения для AWR2944P, журнал его сборки и проверка запуска на целевом процессоре в комплект не включены",
+)
+
 
 def decode_text(payload: bytes) -> str | None:
     for encoding in ("utf-8-sig", "utf-8", "cp1251", "utf-16"):
@@ -58,6 +72,17 @@ def docx_text(payload: bytes) -> str:
         return "\n".join(chunks)
 
 
+def docx_table_numeric_artifacts(payload: bytes) -> list[str]:
+    artifacts: list[str] = []
+    with zipfile.ZipFile(io.BytesIO(payload)) as document:
+        root = etree.fromstring(document.read("word/document.xml"))
+        for paragraph in root.findall(".//w:tbl//w:p", NS):
+            text = "".join(node.text or "" for node in paragraph.findall(".//w:t", NS))
+            if re.match(r"^\s*\d+\.\s", text):
+                artifacts.append(text[:160])
+    return artifacts
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("archive", type=Path)
@@ -70,6 +95,9 @@ def main() -> None:
     exact_authorized_hits: list[str] = []
     decoded_texts: dict[str, str] = {}
     checksum_reports: dict[str, dict[str, object]] = {}
+    obsolete_docx_hits: list[str] = []
+    range_artifact_hits: list[str] = []
+    table_numeric_artifact_hits: list[str] = []
 
     with zipfile.ZipFile(args.archive) as archive:
         infos = archive.infolist()
@@ -96,6 +124,13 @@ def main() -> None:
                 decoded_texts[name] = text
                 if FORBIDDEN_OBJECT_WORD.search(text):
                     forbidden_word_hits.append(f"docx:{name}")
+                for phrase in OBSOLETE_DOCX_TEXT:
+                    if phrase in text:
+                        obsolete_docx_hits.append(f"{name}:{phrase}")
+                if re.search(r"\d\.\.\d", text):
+                    range_artifact_hits.append(name)
+                for artifact in docx_table_numeric_artifacts(payload):
+                    table_numeric_artifact_hits.append(f"{name}:{artifact}")
             elif suffix in TEXT_SUFFIXES and len(payload) <= 20 * 1024 * 1024:
                 text = decode_text(payload)
                 if text is not None:
@@ -168,6 +203,8 @@ def main() -> None:
             "methods": any("методик" in name.lower() for name in names),
             "digital_rebuild_evidence": any("протокол_цифровой_пересборки" in name.lower() for name in names),
             "electrical_equivalence_evidence": any("электрическая_эквивалентность" in name.lower() for name in names),
+            "native_schematic_erc_evidence": any("нативный_erc" in name.lower() for name in names),
+            "native_eco_preview_evidence": any("нативный_eco_предпросмотр" in name.lower() for name in names),
         }
         if duplicates:
             failures.append("Duplicate ZIP entries")
@@ -181,6 +218,12 @@ def main() -> None:
             failures.append("Forbidden object noun is present")
         if exact_authorized_hits:
             failures.append("Production authority was set to AUTHORIZED")
+        if obsolete_docx_hits:
+            failures.append("Obsolete text remains in one or more DOCX files")
+        if range_artifact_hits:
+            failures.append("Double-dot numeric range remains in one or more DOCX files")
+        if table_numeric_artifact_hits:
+            failures.append("Numeric table cell was formatted as a numbered heading")
         if any(report["status"] != "PASS" for report in checksum_reports.values()):
             failures.append("One or more SHA256SUMS files failed verification")
 
@@ -201,6 +244,9 @@ def main() -> None:
         "docx_reports": docx_reports,
         "forbidden_object_word_hits": forbidden_word_hits,
         "unauthorized_authority_hits": exact_authorized_hits,
+        "obsolete_docx_hits": obsolete_docx_hits,
+        "range_artifact_hits": range_artifact_hits,
+        "table_numeric_artifact_hits": table_numeric_artifact_hits,
         "checksum_reports": checksum_reports,
         "checksum_files_pass": all(
             report["status"] == "PASS" for report in checksum_reports.values()

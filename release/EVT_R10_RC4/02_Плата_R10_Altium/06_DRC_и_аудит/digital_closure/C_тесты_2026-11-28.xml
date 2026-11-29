@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="22"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="1"
+	timestamp="2026-11-28T19:46:08"
+	>
+	<testcase name="hil_r1_golden" classname="hil_r1_golden" time="0.0985286" status="run">
+		<properties/>
+		<system-out>CRC32C PASS
+R1-001 constant velocity PASS
+R1-002 delay semantics PASS
+R1-003 dropout/reacquisition PASS
+R1-004 duplicate PASS
+R1-005 out-of-order PASS
+R1-006 bad CRC PASS
+R1-007 covariance weighting PASS
+R1-008 coordinate transform PASS
+R1-009 long replay PASS
+R1-010 reboot PASS
+R1-011 primary detection selection PASS
+HIL-R1 GOLDEN SUITE PASS (12 tests)
+</system-out>
+	</testcase>
+	<testcase name="hil_r2_deterministic" classname="hil_r2_deterministic" time="0.0331227" status="run">
+		<properties/>
+		<system-out>R2-001 yaw interpolation PASS
+R2-002 timing error table PASS
+R2-003 holdover PASS
+R2-004 lever arm PASS
+R2-005 extrinsic yaw PASS
+R2-006 delayed frame PASS
+R2-007 interpolation bounds PASS
+HIL-R2 DETERMINISTIC SUITE PASS (7 tests)
+</system-out>
+	</testcase>
+	<testcase name="sys_err_covariance" classname="sys_err_covariance" time="0.0336643" status="run">
+		<properties/>
+		<system-out>SYSERR-001 attitude yaw PASS
+SYSERR-002 timestamp rotation PASS
+SYSERR-003 extrinsic yaw PASS
+SYSERR-004 covariance add PASS
+SYSERR-005 position RMS PASS
+SYSERR-006 invalid sigma PASS
+SYS-ERR COVARIANCE SUITE PASS (6 tests)
+</system-out>
+	</testcase>
+	<testcase name="targetstate_syserr" classname="targetstate_syserr" time="0.0412644" status="run">
+		<properties/>
+		<system-out>TS-SYSERR-001 combined PASS
+TS-SYSERR-002 zero noop PASS
+TS-SYSERR-003 invalid sigma PASS
+TS-SYSERR-004 offdiagonal PASS
+TARGETSTATE SYS-ERR SUITE PASS (4 tests)
+</system-out>
+	</testcase>
+	<testcase name="targetstate_error_ledger" classname="targetstate_error_ledger" time="0.0701056" status="run">
+		<properties/>
+		<system-out>LEDGER-001 reference PASS
+LEDGER-002 names PASS
+LEDGER-003 zero added PASS
+LEDGER-004 consistency reject PASS
+TARGETSTATE ERROR LEDGER SUITE PASS (4 tests)
+</system-out>
+	</testcase>
+	<testcase name="hil_r2_runtime_evidence" classname="hil_r2_runtime_evidence" time="0.0339796" status="run">
+		<properties/>
+		<system-out>R2E-001 constant bias stats PASS
+R2E-002 symmetric stats PASS
+R2E-003 gate pass PASS
+R2E-004 insufficient PASS
+R2E-005 Radar-IMU fail PASS
+R2E-006 PPS fail PASS
+R2E-007 holdover fail PASS
+R2E-008 capture fail PASS
+R2E-009 monotonic fail PASS
+HIL-R2 EVIDENCE SUITE PASS (9 tests)
+</system-out>
+	</testcase>
+	<testcase name="time_service_discipline" classname="time_service_discipline" time="0.0321908" status="run">
+		<properties/>
+		<system-out>TIME-001 lock/map PASS
+TIME-002 holdover PASS
+TIME-003 monotonic PASS
+TIME-004 rate gate PASS
+TIME-005 uninitialized PASS
+TIME-006 state names PASS
+TIME SERVICE SUITE PASS (6 tests)
+</system-out>
+	</testcase>
+	<testcase name="radar_link_wire" classname="radar_link_wire" time="0.0352373" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="awr2944p_observer_logic" classname="awr2944p_observer_logic" time="0.0346136" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="awr2944p_velocity_unwrap" classname="awr2944p_velocity_unwrap" time="0.0380591" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="carrier_health_logic" classname="carrier_health_logic" time="0.0318226" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="measurement_session_logic" classname="measurement_session_logic" time="0.0347406" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="carrier_evidence_export" classname="carrier_evidence_export" time="0.0342019" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="carrier_capture_router" classname="carrier_capture_router" time="0.035759" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="carrier_config_lock" classname="carrier_config_lock" time="0.0332073" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="carrier_gnss_service" classname="carrier_gnss_service" time="0.0329349" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="carrier_imu_service" classname="carrier_imu_service" time="0.0336641" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="evt_can_transport" classname="evt_can_transport" time="0.0341892" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="evt_gnss_parser" classname="evt_gnss_parser" time="0.0367601" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="evt_config_redundancy" classname="evt_config_redundancy" time="0.0362171" status="run">
+		<properties/>
+		<system-out>EVT redundant configuration tests passed; default CRC32C=156c3c5e
+</system-out>
+	</testcase>
+	<testcase name="evt_fusion_degradation" classname="evt_fusion_degradation" time="0.0357184" status="run">
+		<properties/>
+		<system-out>EVT fusion degradation tests passed
+</system-out>
+	</testcase>
+	<testcase name="evt_end_to_end_digital_twin" classname="evt_end_to_end_digital_twin" time="0.0365361" status="run">
+		<properties/>
+		<system-out>EVT end-to-end digital twin passed
+</system-out>
+	</testcase>
+</testsuite>

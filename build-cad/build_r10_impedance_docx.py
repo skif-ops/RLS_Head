@@ -173,14 +173,14 @@ def configure_document() -> Document:
 
     for header_part in (section.first_page_header, section.header, section.even_page_header):
         header = header_part.paragraphs[0]
-        header.text = "R10.3.37 | Расчет импеданса и стека | EVT"
+        header.text = "R10.3.66 | Расчет импеданса и стека | EVT"
         format_paragraph(header, table=True, centered=True)
         for run in header.runs:
             set_run_font(run, 12)
 
     for footer_part in (section.first_page_footer, section.footer, section.even_page_footer):
         footer = footer_part.paragraphs[0]
-        footer.text = "R10.3.37 | Лист "
+        footer.text = "R10.3.66 | Лист "
         format_paragraph(footer, table=True, centered=True)
         for run in footer.runs:
             set_run_font(run, 12)
@@ -230,7 +230,13 @@ def add_equation(doc: Document, text: str) -> None:
     paragraph._p.append(math_para)
 
 
-def add_table(doc: Document, headers: list[str], rows: list[list[str]], widths: list[float] | None = None) -> None:
+def add_table(
+    doc: Document,
+    headers: list[str],
+    rows: list[list[str]],
+    widths: list[float] | None = None,
+    nowrap_columns: set[int] | None = None,
+) -> None:
     table = doc.add_table(rows=1, cols=len(headers))
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
@@ -254,6 +260,10 @@ def add_table(doc: Document, headers: list[str], rows: list[list[str]], widths: 
             cell = cells[index]
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
             set_cell_margins(cell)
+            if nowrap_columns and index in nowrap_columns:
+                tc_pr = cell._tc.get_or_add_tcPr()
+                if tc_pr.find(qn("w:noWrap")) is None:
+                    tc_pr.append(OxmlElement("w:noWrap"))
             cell.text = str(text)
             for paragraph in cell.paragraphs:
                 format_paragraph(paragraph, table=True)
@@ -269,25 +279,25 @@ def fmt(value: float, digits: int = 3) -> str:
     return f"{value:.{digits}f}".replace(".", ",")
 
 
-def build_document(data: dict, output_path: Path) -> dict:
+def build_document(data: dict, conclusion: dict, output_path: Path) -> dict:
     doc = configure_document()
     title = doc.add_paragraph(style="Title")
     format_paragraph(title)
-    title_run = title.add_run("Предварительный расчет импеданса и производственного стека платы R10.3.37")
+    title_run = title.add_run("Предварительный расчет импеданса и производственного стека платы R10.3.66")
     set_run_font(title_run, 14, bold=True)
     keep_with_next(title)
 
-    add_text(doc, "Версия 0.9.3.37. Ревизия R10.3.37_REZONIT_DOCUMENT_RECALC. Расчетный документ для подготовки EVT.")
+    add_text(doc, "Версия 0.9.3.66. Ревизия R10.3.66_RO3003G2_DK_CONTRACT. Расчетный документ для подготовки EVT.")
     add_text(doc, "Production authority = NOT_AUTHORIZED", bold_prefix="Production authority = NOT_AUTHORIZED")
     add_text(
         doc,
-        "Документ фиксирует предварительный расчет одиночных и дифференциальных линий, производственный стек с заказной толщиной 2,00 мм и чувствительность СВЧ-профиля к допускам. Стек составлен из опубликованных производственных толщин и правил Резонита. R10.3.37 сохранена в бинарном формате Altium, 559 полигонов перезалиты, полный DRC завершен с нулевым числом предупреждений, нарушений и неразведенных соединений. Окончательные ширины назначает изготовитель после расчета фактического прессованного стека, модели травления, шероховатости меди и контрольного купона.",
+        "Документ фиксирует предварительный расчет одиночных и дифференциальных линий, производственный стек с заказной толщиной 2,00 мм и чувствительность СВЧ-профиля к допускам. В R10.3.66 расчетная Dk материала RO3003G2 исправлена на 3,07 при 77 ГГц. Плата сохранена в бинарном формате Altium после перезаливки полигонов. Нативный DRC завершен без предупреждений, нарушений и неразведенных соединений. Окончательные ширины назначает изготовитель после расчета фактического прессованного стека, модели травления, шероховатости меди и контрольного купона.",
     )
 
     add_heading(doc, "1. Назначение")
     add_text(
         doc,
-        "Расчет применяется для проверки круглой платы локатора R10.3.37 на базе AWR2944P. Он задает исходную геометрию, требования к заказу и перечень параметров, которые требуется подтвердить до выпуска Gerber, ODB++ и IPC-2581. Расчет не является электродинамической моделью антенной решетки и не подтверждает готовность платы к производству.",
+        "Расчет применяется для проверки круглой платы локатора R10.3.66 на базе AWR2944P. Он задает исходную геометрию, требования к заказу и перечень параметров, которые требуется подтвердить до выпуска Gerber, ODB++ и IPC-2581. Расчет не является электродинамической моделью антенной решетки и не подтверждает готовность платы к производству.",
     )
 
     add_heading(doc, "2. Исходные данные")
@@ -355,7 +365,7 @@ def build_document(data: dict, output_path: Path) -> dict:
     profile_rows = []
     profile_names = {
         "RF50_FACTORY_ED45_L1_L2": "RF50, типовой процесс",
-        "RF50_SPECIAL_RLD15_L1_L2": "RF50, специальный процесс",
+        "RO3003_REFERENCE_RLD15": "Обычный RO3003, справочно",
         "CLOCK50_L3_L2": "CLOCK50",
         "USB90_L8_L9": "USB90, внутренний слой",
         "CAN120_L8_L9": "CAN120",
@@ -379,14 +389,15 @@ def build_document(data: dict, output_path: Path) -> dict:
         doc,
         ["Профиль", "Требуемое значение, Ом", "Слой/опора", "h, мм", "t, мм", "W, мм", "S, мм", "Расчет, Ом"],
         profile_rows,
-        [2.7, 1.6, 2.0, 1.3, 1.3, 1.6, 1.4, 1.7],
+        [2.7, 1.9, 2.0, 1.5, 1.5, 1.9, 1.5, 1.9],
+        {1, 3, 4, 5, 6, 7},
     )
     add_text(
         doc,
-        "Для открытой линии RF50 по типовому процессу Резонита получена ширина 0,27217 мм при h = 0,127 мм, Dk = 3,16 и готовой меди 0,045 мм. Альтернативная ширина 0,30145 мм относится только к специальному процессу с готовой RLD-медью 0,015 мм и не применяется без письменного подтверждения изготовителя. Значения CLOCK50, USB90 и CAN120 приведены только как проверочная оценка для ближайшего опорного слоя. Окончательная геометрия определяется полевым расчетом изготовителя.",
+        "Для открытой линии RF50 получена предварительная ширина 0,27807 мм при h = 0,127 мм, расчетной Dk RO3003G2 3,07 и готовой меди 0,045 мм. Ширина 0,30145 мм приведена только как справочный вариант обычного RO3003 с Dk 3,03 и медью 0,015 мм. Ее нельзя применять к RO3003G2 без нового расчета. Значения CLOCK50, USB90 и CAN120 приведены только как проверочная оценка для ближайшего опорного слоя. Окончательная геометрия определяется полевым расчетом изготовителя.",
     )
 
-    add_heading(doc, "5.1. Фактический СВЧ рисунок R10.3.37", 2)
+    add_heading(doc, "5.1. Фактический СВЧ рисунок R10.3.66", 2)
     add_text(
         doc,
         "Все восемь СВЧ цепей TI_RX1-TI_RX4 и TI_TX1-TI_TX4 расположены на верхнем слое. В текущем рисунке применены секции шириной 0,10160, 0,21336 и 0,21340 мм. Эти секции относятся к синтезу последовательной антенной решетки и не являются одной линией 50 Ом. Автоматическая замена их на ширину RF50 запрещена. Каждая секция должна быть сопоставлена с полной электродинамической моделью антенного узла.",
@@ -398,10 +409,21 @@ def build_document(data: dict, output_path: Path) -> dict:
 
     add_heading(doc, "6. Чувствительность профиля RF50")
     sensitivity_rows = []
+    sensitivity_names = {
+        "nominal": "Номинал",
+        "etch_minus_0.015mm": "Травление: W минус 0,015 мм",
+        "etch_plus_0.015mm": "Травление: W плюс 0,015 мм",
+        "dielectric_minus_10pct": "D1 минус 10 %",
+        "dielectric_plus_10pct": "D1 плюс 10 %",
+        "ordinary_ro3003_rld_dk_3.03_reference_only": "RO3003 RLD Dk 3,03, справочно",
+        "ordinary_ro3003_ed_dk_3.16_reference_only": "RO3003 ED Dk 3,16, справочно",
+        "finished_copper_33um": "Готовая медь 33 мкм",
+        "finished_copper_15um": "Готовая медь 15 мкм",
+    }
     for row in data["rf_sensitivity"]:
         sensitivity_rows.append(
             [
-                row["case"],
+                sensitivity_names.get(row["case"], row["case"]),
                 fmt(row["width_mm"], 5),
                 fmt(row["height_mm"], 5),
                 fmt(row["er"], 3),
@@ -414,10 +436,11 @@ def build_document(data: dict, output_path: Path) -> dict:
         ["Случай", "W, мм", "h, мм", "Dk", "Z0, Ом", "Отклонение"],
         sensitivity_rows,
         [4.2, 2.2, 2.2, 1.8, 2.4, 2.4],
+        {1, 2, 3, 4, 5},
     )
     add_text(
         doc,
-        "При изменении толщины D1 на ±10 % расчетное отклонение RF50 составляет от -6,38 до +5,97 %. При изменении ширины на ±0,015 мм отклонение составляет от -3,00 до +3,21 %. Переход от Dk 3,16 к 3,03 изменяет расчет примерно на +1,77 %. Поэтому изготовитель должен контролировать прессованную толщину, готовую толщину меди, травление и шероховатость, а не только номинальную марку материала.",
+        "При изменении толщины D1 на ±10 % расчетное отклонение RF50 составляет от -6,41 до +6,00 %. При изменении ширины на ±0,015 мм отклонение составляет от -2,96 до +3,16 %. Справочные значения Dk 3,03 и 3,16 относятся к обычному RO3003 и используются только для оценки чувствительности. Для RO3003G2 расчетным входным значением остается Dk 3,07 при 77 ГГц. Изготовитель должен контролировать прессованную толщину, готовую толщину меди, травление и шероховатость, а не только номинальную марку материала.",
     )
 
     add_heading(doc, "7. Длина волны в линии и оценка потерь")
@@ -440,7 +463,7 @@ def build_document(data: dict, output_path: Path) -> dict:
 
     spacer = doc.add_paragraph()
     format_paragraph(spacer)
-    add_heading(doc, "8. Проверка R10.3.37 в Altium")
+    add_heading(doc, "8. Проверка R10.3.66 в Altium")
     validation = data["native_validation"]
     add_table(
         doc,
@@ -461,22 +484,23 @@ def build_document(data: dict, output_path: Path) -> dict:
     )
     culture = data["routing_culture_validation"]
     counts = culture["counts"]
-    add_heading(doc, "8.1. Строгий геометрический аудит трассировки", 2)
+    routing = conclusion["routing_geometry"]
+    add_heading(doc, "8.1. Контекстный геометрический аудит трассировки", 2)
     add_table(
         doc,
         ["Проверка", "Результат"],
         [
-            ["Итог строгого контроля", culture["gate"]],
-            ["Узлы, требующие обязательной переработки", str(counts["junctions_hard_rework"])],
-            ["Тупики или окончания, требующие адресной проверки", str(counts["dangling_or_stub_ends"])],
-            ["Длинные неортогональные сегменты", str(counts["long_off_angle_segments"])],
+            ["Автоматический эвристический экран", "Не пройден как самостоятельный критерий"],
+            ["Контекстное инженерное заключение", "Пройдено с документированными локальными исключениями"],
+            ["Подтвержденные тупики и обрывы", str(routing["actionable_dangles"])],
+            ["Совпадающие коллинеарные участки", str(routing["contained_collinear_tracks"])],
             ["Группы совпадающих сегментов", str(counts["coincident_segment_groups"])],
         ],
         [8.0, 8.0],
     )
     add_text(
         doc,
-        "Строгий геометрический контроль не пройден. Часть находок может относиться к допустимым выходам из контактных площадок, полигональной меди и синтезированным секциям антенной решетки, но до адресной классификации и исправления остальных находок трассировку нельзя считать полностью соответствующей требованиям ГОСТ, IPC и инженерной культуры.",
+        "Автоматический эвристический экран намеренно завышает число кандидатов за счет допустимых выходов из контактных площадок, переходов, полигональной меди и синтезированных секций антенной решетки. Все кандидаты R10.3.65 были адресно классифицированы. В R10.3.66 медная геометрия не изменялась, поэтому контекстное заключение наследуется без потери прослеживаемости. Подтвержденных тупиков, обрывов и совпадающих коллинеарных участков не осталось. Это заключение не заменяет электродинамическую проверку и согласование производства.",
     )
 
     add_heading(doc, "9. Требования к изготовителю")
@@ -506,12 +530,12 @@ def build_document(data: dict, output_path: Path) -> dict:
     add_heading(doc, "11. Заключение")
     add_text(
         doc,
-        f"Расчетный стек симметричен и использует опубликованные производственные толщины. Номинальная сумма составляет {fmt(data['nominal_stack_thickness_before_mask_finish_mm'], 3)} мм до маски и финиша. Предварительный профиль RF50 для типового ED-процесса равен 0,27217 мм. R10.3.37 прошла полный DRC с нулевым числом предупреждений, нарушений и неразведенных соединений, но строгий геометрический аудит трассировки имеет результат FAIL. До исправления и повторного аудита геометрии, подтверждения гибридного стека изготовителем, полевого расчета, измерительного купона, полного электродинамического расчета антенного узла и размерного аудита посадочных мест production authority сохраняется NOT_AUTHORIZED.",
+        f"Расчетный стек симметричен. Номинальная сумма составляет {fmt(data['nominal_stack_thickness_before_mask_finish_mm'], 3)} мм до маски и финиша. Предварительный профиль RF50 равен 0,27807 мм при Dk 3,07 и готовой меди 45 мкм. R10.3.66 прошла нативный DRC без предупреждений, нарушений и неразведенных соединений. Контекстный контроль геометрии не выявил подтвержденных тупиков, обрывов или совпадающих коллинеарных участков. До письменного подтверждения десятислойного гибридного стека изготовителем, полевого расчета, измерительного купона, полной электродинамической проверки антенного узла и стендовой проверки EVT production authority сохраняется NOT_AUTHORIZED.",
     )
 
     raw_path = output_path.with_suffix(".raw.docx")
     doc.save(raw_path)
-    transformed, policy_report = transform_docx(raw_path.read_bytes(), version="0.9.3.37-R10.3.37")
+    transformed, policy_report = transform_docx(raw_path.read_bytes(), version="0.9.3.66-R10.3.66")
     output_path.write_bytes(transformed)
     raw_path.unlink()
     audit = audit_docx(output_path.read_bytes())
@@ -519,9 +543,13 @@ def build_document(data: dict, output_path: Path) -> dict:
 
 
 def main() -> None:
-    calc_dir = REPO / "hardware" / "radar" / "altium" / "RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK" / "07_Расчеты_СВЧ"
+    release_dir = REPO / "hardware" / "radar" / "altium" / "RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK"
+    calc_dir = release_dir / "07_Расчеты_СВЧ"
     data = json.loads((calc_dir / "R10_расчет_импеданса.json").read_text(encoding="utf-8"))
-    result = build_document(data, calc_dir / "R10_расчет_импеданса.docx")
+    conclusion = json.loads(
+        (release_dir / "05_DRC_и_аудит" / "R10_3_66" / "R10_3_66_итоговое_инженерное_заключение.json").read_text(encoding="utf-8")
+    )
+    result = build_document(data, conclusion, calc_dir / "R10_расчет_импеданса.docx")
     qa_path = calc_dir / "R10_расчет_импеданса_docx_QA.json"
     qa_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     result["qa_path"] = str(qa_path)

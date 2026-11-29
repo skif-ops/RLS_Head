@@ -1,0 +1,6 @@
+test_crc32c_golden PASS
+test_empty_hil_frame PASS
+test_hil_frame_wire_size_and_crc PASS
+test_targetstate_crc_rejection PASS
+test_targetstate_decode_contract PASS
+PYTHON PROTOCOL SUITE PASS (5 tests)

@@ -95,8 +95,8 @@ def sensitivity_rows(
         ("etch_plus_0.015mm", width_mm + 0.015, height_mm, copper_mm, er),
         ("dielectric_minus_10pct", width_mm, height_mm * 0.9, copper_mm, er),
         ("dielectric_plus_10pct", width_mm, height_mm * 1.1, copper_mm, er),
-        ("dk_rld_3.03", width_mm, height_mm, copper_mm, 3.03),
-        ("dk_ed_3.16", width_mm, height_mm, copper_mm, 3.16),
+        ("ordinary_ro3003_rld_dk_3.03_reference_only", width_mm, height_mm, copper_mm, 3.03),
+        ("ordinary_ro3003_ed_dk_3.16_reference_only", width_mm, height_mm, copper_mm, 3.16),
         ("finished_copper_33um", width_mm, height_mm, 0.033, er),
         ("finished_copper_15um", width_mm, height_mm, 0.015, er),
     ]
@@ -143,7 +143,7 @@ def main() -> None:
     output_dir = release_dir / "07_Расчеты_СВЧ"
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    rf_factory = {"height_mm": 0.127, "copper_mm": 0.045, "er": 3.16, "target_ohm": 50.0}
+    rf_factory = {"height_mm": 0.127, "copper_mm": 0.045, "er": 3.07, "target_ohm": 50.0}
     rf_factory_width = solve_single(
         rf_factory["target_ohm"], rf_factory["height_mm"], rf_factory["copper_mm"], rf_factory["er"]
     )
@@ -160,7 +160,7 @@ def main() -> None:
     )
 
     fr4_inner = {"height_mm": 0.115, "copper_mm": 0.015, "er": 4.20}
-    ro3003_outer = {"height_mm": 0.127, "copper_mm": 0.045, "er": 3.16}
+    ro3003_outer = {"height_mm": 0.127, "copper_mm": 0.045, "er": 3.07}
     usb_gap = 0.150
     can_gap = 0.200
 
@@ -189,8 +189,8 @@ def main() -> None:
             "target_ohm": 50.0,
             "layer": "L1",
             "reference": "L2_RF_GND",
-            "material": "RO3003G2, Rezonit published standard-process assumption",
-            "design_er": 3.16,
+            "material": "RO3003G2, Rogers design Dk at 77 GHz with Rezonit finished-copper screening assumption",
+            "design_er": 3.07,
             "height_mm": 0.127,
             "copper_mm": 0.045,
             "width_mm": round(rf_factory_width, 5),
@@ -203,11 +203,11 @@ def main() -> None:
             "status": "REZONIT_DOCUMENT_RECALC_FIELD_SOLVER_AND_COUPON_REQUIRED",
         },
         {
-            "profile": "RF50_SPECIAL_RLD15_L1_L2",
+            "profile": "RO3003_REFERENCE_RLD15",
             "target_ohm": 50.0,
             "layer": "L1",
             "reference": "L2_RF_GND",
-            "material": "RO3003G2, special low-profile or rolled copper option",
+            "material": "Ordinary RO3003 reference case from the Rezonit 76 to 81 GHz article; not a RO3003G2 design input",
             "design_er": 3.03,
             "height_mm": 0.127,
             "copper_mm": 0.015,
@@ -218,7 +218,7 @@ def main() -> None:
             "mask": "none",
             "topology": "open microstrip L1 over continuous L2 RF_GND",
             "method": "Hammerstad-Jensen cross-check against Rezonit 76 to 81 GHz article",
-            "status": "ALTERNATIVE_ONLY_WRITTEN_FABRICATOR_CONFIRMATION_REQUIRED",
+            "status": "REFERENCE_ONLY_DO_NOT_USE_FOR_RO3003G2_WITHOUT_RECALCULATION",
         },
         {
             "profile": "CLOCK50_L3_L2",
@@ -279,8 +279,8 @@ def main() -> None:
             "target_ohm": 90.0,
             "layer": "L10",
             "reference": "L9_DIGITAL_GND",
-            "material": "RO3003G2, Rezonit published standard-process assumption",
-            "design_er": 3.16,
+            "material": "RO3003G2, Rogers design Dk at 77 GHz with Rezonit finished-copper screening assumption",
+            "design_er": 3.07,
             "height_mm": 0.127,
             "copper_mm": 0.045,
             "width_mm": round(usb_bottom_width, 5),
@@ -297,8 +297,8 @@ def main() -> None:
             "target_ohm": 120.0,
             "layer": "L10",
             "reference": "L9_DIGITAL_GND",
-            "material": "RO3003G2, Rezonit published standard-process assumption",
-            "design_er": 3.16,
+            "material": "RO3003G2, Rogers design Dk at 77 GHz with Rezonit finished-copper screening assumption",
+            "design_er": 3.07,
             "height_mm": 0.127,
             "copper_mm": 0.045,
             "width_mm": round(can_bottom_width, 5),
@@ -366,23 +366,23 @@ def main() -> None:
     ]
     stack_total_mm = round(sum(float(row["thickness_mm"]) for row in stackup), 3)
 
-    native_pcb = release_dir / "01_Исходник_Altium" / "RADAR_D79_POWER_24V_v0.9.3.37_R10_3_37_REZONIT_IMPEDANCE_RECALC_NATIVE.PcbDoc"
+    native_pcb = release_dir / "01_Исходник_Altium" / "RADAR_D79_POWER_24V_v0.9.3.66_R10_3_66_RO3003G2_DK_CONTRACT_NATIVE.PcbDoc"
     drc_html = release_dir / "01_Исходник_Altium" / "Design Rule Check - RADAR_D79_POWER_24V_v0.9.3.html"
     drc_machine = release_dir / "01_Исходник_Altium" / "Design Rule Check - RADAR_D79_POWER_24V_v0.9.3.drc"
-    routing_culture_report = release_dir / "05_DRC_и_аудит" / "R10_3_37" / "routing_culture_gate" / "R10_3_37_аудит_инженерной_культуры.json"
+    routing_culture_report = release_dir / "05_DRC_и_аудит" / "R10_3_66" / "routing_culture" / "R10_3_66_аудит_инженерной_культуры.json"
     routing_culture = json.loads(routing_culture_report.read_text(encoding="utf-8"))
 
     result = {
-        "revision": "R10.3.37_REZONIT_DOCUMENT_RECALC",
-        "source_checked_at": "2026-11-20",
+        "revision": "R10.3.66_RO3003G2_DK_CONTRACT",
+        "source_checked_at": "2026-11-26",
         "production_authority": "NOT_AUTHORIZED",
         "material_source": "Rogers RO3003G2 data sheet",
         "material_source_url": "https://www.rogerscorp.com/-/media/project/rogerscorp/documents/advanced-electronics-solutions/english/data-sheets/ro3003g2--data-sheet.pdf",
         "material_data": {
             "process_dk_10ghz": "3.00 +/- 0.04",
             "design_dk_77ghz_g2": 3.07,
-            "rezonit_article_rld_dk_76_81ghz": 3.03,
-            "rezonit_article_ed_dk_76_81ghz": 3.16,
+            "ordinary_ro3003_rezonit_article_rld_dk_76_81ghz_reference_only": 3.03,
+            "ordinary_ro3003_rezonit_article_ed_dk_76_81ghz_reference_only": 3.16,
             "dissipation_factor_10ghz": 0.0011,
             "measured_insertion_loss_db_per_in_77ghz_5mil": 1.3,
             "standard_thickness": "0.005 in nominal; 0.127 mm exact conversion; Rogers table rounds to 0.13 mm",
@@ -408,16 +408,17 @@ def main() -> None:
         },
         "routing_culture_validation": {
             "report": file_evidence(routing_culture_report, repo),
-            "gate": routing_culture["gate"],
+            "raw_heuristic_gate": routing_culture["raw_heuristic_gate"],
+            "disposition_gate": routing_culture["disposition_gate"],
             "counts": routing_culture["counts"],
-            "interpretation": "The strict geometric gate is not closed. DRC 0 does not establish complete GOST, IPC or engineering-culture conformity.",
+            "interpretation": "This automatic heuristic requires contextual disposition. Native DRC 0 alone does not establish complete GOST, IPC or engineering-culture conformity.",
         },
         "stackup": stackup,
         "profiles": profiles,
         "rf_sensitivity": sensitivity,
         "guided_wavelengths": wavelengths,
         "insertion_loss_length_estimate": insertion_loss,
-        "r10_3_37_rf_routing_observation": {
+        "r10_3_66_rf_routing_observation": {
             "rf_nets": ["TI_RX1", "TI_RX2", "TI_RX3", "TI_RX4", "TI_TX1", "TI_TX2", "TI_TX3", "TI_TX4"],
             "layers": ["TOP"],
             "observed_width_groups_mm": [0.10160, 0.21336, 0.21340],
@@ -435,7 +436,7 @@ def main() -> None:
             "Antenna series-feed sections are synthesized impedances and must not be replaced by the RF50 profile.",
             "The RF50_FACTORY_ED45 profile is a conservative document-based process assumption, not permission to change every antenna track to one width.",
             "Public Rezonit data does not confirm procurement or processing of this exact ten-layer RO3003G2 hybrid stack. Written fabricator confirmation remains mandatory.",
-            "The strict routing-culture gate is FAIL. Its findings require contextual review and correction before routing can be declared complete.",
+            "The raw routing-culture heuristic remains conservative and requires contextual disposition. The revision-specific final engineering conclusion is the governing disposition record.",
         ],
     }
 

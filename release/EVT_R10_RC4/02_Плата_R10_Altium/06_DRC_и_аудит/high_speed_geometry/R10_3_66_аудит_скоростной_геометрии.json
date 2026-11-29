@@ -1,0 +1,171 @@
+{
+  "schema": "R10-HIGH-SPEED-GEOMETRY-AUDIT-001",
+  "revision": "R10.3.66",
+  "source": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/RADAR_D79_POWER_24V_v0.9.3.66_R10_3_66_RO3003G2_DK_CONTRACT_ASCII.PcbDoc",
+  "production_authority": "NOT_AUTHORIZED",
+  "scope": "Geometric length, layer and via inventory. Electrical timing and full-wave EM remain separate checks.",
+  "differential_pairs": [
+    {
+      "pair": "USB_DP/USB_DM",
+      "positive_length_mm": 65.50501,
+      "negative_length_mm": 65.27702,
+      "absolute_skew_mm": 0.22799,
+      "positive_vias": 6,
+      "negative_vias": 7,
+      "equal_via_count": false,
+      "positive_pads": 3,
+      "negative_pads": 3,
+      "review": "GEOMETRY_MATCHED"
+    },
+    {
+      "pair": "RADAR_CANH/RADAR_CANL",
+      "positive_length_mm": 40.43484,
+      "negative_length_mm": 42.28306,
+      "absolute_skew_mm": 1.84822,
+      "positive_vias": 8,
+      "negative_vias": 7,
+      "equal_via_count": false,
+      "positive_pads": 5,
+      "negative_pads": 5,
+      "review": "REVIEW_LENGTH_SKEW"
+    },
+    {
+      "pair": "TI_CSI2_RX0_CLK_P/TI_CSI2_RX0_CLK_N",
+      "positive_length_mm": 0,
+      "negative_length_mm": 0,
+      "absolute_skew_mm": 0,
+      "positive_vias": 0,
+      "negative_vias": 0,
+      "equal_via_count": true,
+      "positive_pads": 1,
+      "negative_pads": 1,
+      "review": "NOT_AN_ACTIVE_TWO_ENDED_PAIR"
+    },
+    {
+      "pair": "TI_LVDS_TX0_P/TI_LVDS_TX0_N",
+      "positive_length_mm": 0,
+      "negative_length_mm": 0,
+      "absolute_skew_mm": 0,
+      "positive_vias": 0,
+      "negative_vias": 0,
+      "equal_via_count": true,
+      "positive_pads": 1,
+      "negative_pads": 1,
+      "review": "NOT_AN_ACTIVE_TWO_ENDED_PAIR"
+    },
+    {
+      "pair": "TI_LVDS_TX1_P/TI_LVDS_TX1_N",
+      "positive_length_mm": 0,
+      "negative_length_mm": 0,
+      "absolute_skew_mm": 0,
+      "positive_vias": 0,
+      "negative_vias": 0,
+      "equal_via_count": true,
+      "positive_pads": 1,
+      "negative_pads": 1,
+      "review": "NOT_AN_ACTIVE_TWO_ENDED_PAIR"
+    },
+    {
+      "pair": "TI_LVDS_TX2_CLK_P/TI_LVDS_TX2_CLK_N",
+      "positive_length_mm": 0,
+      "negative_length_mm": 0,
+      "absolute_skew_mm": 0,
+      "positive_vias": 0,
+      "negative_vias": 0,
+      "equal_via_count": true,
+      "positive_pads": 1,
+      "negative_pads": 1,
+      "review": "NOT_AN_ACTIVE_TWO_ENDED_PAIR"
+    },
+    {
+      "pair": "TI_LVDS_TX3_FRCLK_P/TI_LVDS_TX3_FRCLK_N",
+      "positive_length_mm": 0,
+      "negative_length_mm": 0,
+      "absolute_skew_mm": 0,
+      "positive_vias": 0,
+      "negative_vias": 0,
+      "equal_via_count": true,
+      "positive_pads": 1,
+      "negative_pads": 1,
+      "review": "NOT_AN_ACTIVE_TWO_ENDED_PAIR"
+    }
+  ],
+  "qspi_groups": [
+    {
+      "group": "QSPI_CORE",
+      "active_nets": "TI_QSPI_SCLK;TI_QSPI_CS;TI_QSPI_D0;TI_QSPI_D1;TI_QSPI_D2;TI_QSPI_D3",
+      "inactive_or_single_pad_nets": "",
+      "minimum_length_mm": 0,
+      "maximum_length_mm": 24.03065,
+      "spread_mm": 24.03065,
+      "review": "VERIFY_AGAINST_AWR2944P_TIMING_BUDGET"
+    },
+    {
+      "group": "QSPI_FLASH",
+      "active_nets": "TI_QSPI_SCLK_FLASH;TI_QSPI_D0_FLASH;TI_QSPI_D1_FLASH;TI_QSPI_D2_FLASH;TI_QSPI_D3_FLASH",
+      "inactive_or_single_pad_nets": "",
+      "minimum_length_mm": 3.80294,
+      "maximum_length_mm": 33.56313,
+      "spread_mm": 29.76019,
+      "review": "VERIFY_AGAINST_AWR2944P_TIMING_BUDGET"
+    }
+  ],
+  "qspi_end_to_end_paths": [
+    {
+      "signal": "SCLK",
+      "core_net": "TI_QSPI_SCLK",
+      "flash_net": "TI_QSPI_SCLK_FLASH",
+      "series_component": "RAD_R44",
+      "core_copper_length_mm": 16.13987,
+      "flash_copper_length_mm": 3.80294,
+      "series_pad_distance_mm": 0.6,
+      "total_geometric_path_mm": 20.54281,
+      "total_vias": 6
+    },
+    {
+      "signal": "D0",
+      "core_net": "TI_QSPI_D0",
+      "flash_net": "TI_QSPI_D0_FLASH",
+      "series_component": "RAD_R45",
+      "core_copper_length_mm": 0,
+      "flash_copper_length_mm": 33.56313,
+      "series_pad_distance_mm": 0.6,
+      "total_geometric_path_mm": 34.16313,
+      "total_vias": 7
+    },
+    {
+      "signal": "D1",
+      "core_net": "TI_QSPI_D1",
+      "flash_net": "TI_QSPI_D1_FLASH",
+      "series_component": "RAD_R39",
+      "core_copper_length_mm": 24.03065,
+      "flash_copper_length_mm": 19.78407,
+      "series_pad_distance_mm": 0.6,
+      "total_geometric_path_mm": 44.41472,
+      "total_vias": 8
+    },
+    {
+      "signal": "D2",
+      "core_net": "TI_QSPI_D2",
+      "flash_net": "TI_QSPI_D2_FLASH",
+      "series_component": "RAD_R42",
+      "core_copper_length_mm": 19.55156,
+      "flash_copper_length_mm": 5.40496,
+      "series_pad_distance_mm": 0.6,
+      "total_geometric_path_mm": 25.55652,
+      "total_vias": 7
+    },
+    {
+      "signal": "D3",
+      "core_net": "TI_QSPI_D3",
+      "flash_net": "TI_QSPI_D3_FLASH",
+      "series_component": "RAD_R40",
+      "core_copper_length_mm": 21.92671,
+      "flash_copper_length_mm": 11.99218,
+      "series_pad_distance_mm": 0.6,
+      "total_geometric_path_mm": 34.51889,
+      "total_vias": 8
+    }
+  ],
+  "qspi_end_to_end_spread_mm": 23.87191
+}

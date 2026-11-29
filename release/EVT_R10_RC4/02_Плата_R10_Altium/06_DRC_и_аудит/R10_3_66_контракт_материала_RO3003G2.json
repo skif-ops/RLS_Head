@@ -1,0 +1,40 @@
+{
+  "schema": "R10-RO3003G2-MATERIAL-CONTRACT-001",
+  "revision": "R10.3.66",
+  "source_revision": "R10.3.65",
+  "change": "RO3003G2 design Dk corrected from 3.160 to 3.070 in all active, cached, V8 and legacy stack representations.",
+  "basis": {
+    "material": "Rogers RO3003G2",
+    "design_dk": 3.07,
+    "frequency_ghz": 77,
+    "source": "Rogers RO3003G2 data sheet, design Dk at 77 GHz"
+  },
+  "unchanged": [
+    "all PCB primitives",
+    "all copper geometry",
+    "all component and pad records",
+    "all design-rule records",
+    "all dielectric and copper thicknesses"
+  ],
+  "replacement_counts": {
+    "V9_STACK_LAYER4_DIELCONST=3.160": 1,
+    "V9_STACK_LAYER20_DIELCONST=3.160": 1,
+    "V9_CACHE_LAYER94_DIELCONST=3.160": 1,
+    "V9_CACHE_LAYER120_DIELCONST=3.160": 1,
+    "LAYER_V8_4DIELCONST=3.160": 1,
+    "LAYER_V8_20DIELCONST=3.160": 1,
+    "LAYER1DIELCONST=3.160": 1,
+    "LAYER5DIELCONST=3.160": 1
+  },
+  "source": {
+    "file": "RADAR_D79_POWER_24V_v0.9.3.65_R10_3_65_DANGLE_STUB_CLEANUP_ASCII.PcbDoc",
+    "size_bytes": 10859608,
+    "sha256": "733E6853BC73F7370C3FE586A99BF06AF1D38C0A491154ECE3853E0D17DA1A37"
+  },
+  "output_ascii": {
+    "file": "RADAR_D79_POWER_24V_v0.9.3.66_R10_3_66_RO3003G2_DK_CONTRACT_ASCII.PcbDoc",
+    "size_bytes": 10859608,
+    "sha256": "C98B2B2A303F8187AF33CE1CFFC0CA1BE2AB936D97B62DE2C0143384B9B6306E"
+  },
+  "production_authority": "NOT_AUTHORIZED"
+}

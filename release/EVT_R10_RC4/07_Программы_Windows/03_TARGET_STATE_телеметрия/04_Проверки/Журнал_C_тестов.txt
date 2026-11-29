@@ -1,0 +1,13 @@
+CRC32C PASS
+R1-001 constant velocity PASS
+R1-002 delay semantics PASS
+R1-003 dropout/reacquisition PASS
+R1-004 duplicate PASS
+R1-005 out-of-order PASS
+R1-006 bad CRC PASS
+R1-007 covariance weighting PASS
+R1-008 coordinate transform PASS
+R1-009 long replay PASS
+R1-010 reboot PASS
+R1-011 primary detection selection PASS
+HIL-R1 GOLDEN SUITE PASS (12 tests)

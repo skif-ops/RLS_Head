@@ -1,14 +1,14 @@
 {
-  "revision": "R10.3.37_REZONIT_DOCUMENT_RECALC",
-  "source_checked_at": "2026-11-20",
+  "revision": "R10.3.66_RO3003G2_DK_CONTRACT",
+  "source_checked_at": "2026-11-26",
   "production_authority": "NOT_AUTHORIZED",
   "material_source": "Rogers RO3003G2 data sheet",
   "material_source_url": "https://www.rogerscorp.com/-/media/project/rogerscorp/documents/advanced-electronics-solutions/english/data-sheets/ro3003g2--data-sheet.pdf",
   "material_data": {
     "process_dk_10ghz": "3.00 +/- 0.04",
     "design_dk_77ghz_g2": 3.07,
-    "rezonit_article_rld_dk_76_81ghz": 3.03,
-    "rezonit_article_ed_dk_76_81ghz": 3.16,
+    "ordinary_ro3003_rezonit_article_rld_dk_76_81ghz_reference_only": 3.03,
+    "ordinary_ro3003_rezonit_article_ed_dk_76_81ghz_reference_only": 3.16,
     "dissipation_factor_10ghz": 0.0011,
     "measured_insertion_loss_db_per_in_77ghz_5mil": 1.3,
     "standard_thickness": "0.005 in nominal; 0.127 mm exact conversion; Rogers table rounds to 0.13 mm",
@@ -25,19 +25,19 @@
   "nominal_stack_thickness_before_mask_finish_mm": 2.032,
   "native_validation": {
     "native_pcbdoc": {
-      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/RADAR_D79_POWER_24V_v0.9.3.37_R10_3_37_REZONIT_IMPEDANCE_RECALC_NATIVE.PcbDoc",
-      "size_bytes": 5935104,
-      "sha256": "E1DF7F2F05DBDA1C68276562AC1A42A1430F15D9F8374A3D19BD77D5CBC87AD8"
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/RADAR_D79_POWER_24V_v0.9.3.66_R10_3_66_RO3003G2_DK_CONTRACT_NATIVE.PcbDoc",
+      "size_bytes": 5991936,
+      "sha256": "F5BAE9C1C341C1A5F7FB29BA2409C10D86DB6250E5D146BA9082F9EDC8E82F70"
     },
     "drc_html": {
       "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/Design Rule Check - RADAR_D79_POWER_24V_v0.9.3.html",
-      "size_bytes": 15701,
-      "sha256": "CC3CC0A8583EF0416453AF7632FB071136457C1D18D2757A6A5F1F35C5BBAD3E"
+      "size_bytes": 15691,
+      "sha256": "EB0417DFE68472AB73A4D3800ADA4BED73E27D4AE2B142B5551AB16C1FB1F012"
     },
     "drc_machine_report": {
       "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/Design Rule Check - RADAR_D79_POWER_24V_v0.9.3.drc",
-      "size_bytes": 4115,
-      "sha256": "C967A1783786A7D355105CC6AB93D078BC06C64A2077B5A69D44D3C102E8D9B9"
+      "size_bytes": 4111,
+      "sha256": "DC14083F6B760788F15C310549D2DD118A0F756CB921BA702B79D80C2ADD84EF"
     },
     "warnings": 0,
     "rule_violations": 0,
@@ -46,21 +46,27 @@
   },
   "routing_culture_validation": {
     "report": {
-      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_37/routing_culture_gate/R10_3_37_аудит_инженерной_культуры.json",
-      "size_bytes": 924,
-      "sha256": "B9D66C8D0297DB123B6167B0D80743580B08BA05DCCB841113EB8D6491BB4267"
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_66/routing_culture/R10_3_66_аудит_инженерной_культуры.json",
+      "size_bytes": 1169,
+      "sha256": "D463EE424DC93FE2A8EEB4125ECD4E6ED3E292444F90F55229804A1CC477EDA2"
     },
-    "gate": "FAIL",
+    "raw_heuristic_gate": "FAIL",
+    "disposition_gate": "REWORK_REQUIRED",
     "counts": {
-      "tracks": 8395,
-      "junctions_total_review": 697,
-      "junctions_hard_rework": 437,
-      "power_junctions_review": 232,
-      "dangling_or_stub_ends": 1600,
-      "long_off_angle_segments": 151,
-      "coincident_segment_groups": 112
+      "tracks": 8240,
+      "junctions_total_review": 534,
+      "junctions_hard_rework": 204,
+      "power_junctions_review": 157,
+      "dangling_or_stub_ends": 1652,
+      "long_off_angle_segments": 65,
+      "coincident_segment_groups": 0,
+      "actionable_junctions": 20,
+      "actionable_dangling_or_stub_ends": 0,
+      "actionable_long_off_angle_segments": 35,
+      "controlled_pair_geometry_reviews": 11,
+      "rf_geometry_reviews": 210
     },
-    "interpretation": "The strict geometric gate is not closed. DRC 0 does not establish complete GOST, IPC or engineering-culture conformity."
+    "interpretation": "This automatic heuristic requires contextual disposition. Native DRC 0 alone does not establish complete GOST, IPC or engineering-culture conformity."
   },
   "stackup": [
     {
@@ -184,25 +190,25 @@
       "target_ohm": 50.0,
       "layer": "L1",
       "reference": "L2_RF_GND",
-      "material": "RO3003G2, Rezonit published standard-process assumption",
-      "design_er": 3.16,
+      "material": "RO3003G2, Rogers design Dk at 77 GHz with Rezonit finished-copper screening assumption",
+      "design_er": 3.07,
       "height_mm": 0.127,
       "copper_mm": 0.045,
-      "width_mm": 0.27217,
+      "width_mm": 0.27807,
       "gap_mm": "",
       "calculated_ohm": 50.0,
-      "effective_er": 2.5392,
+      "effective_er": 2.479,
       "mask": "none",
       "topology": "open microstrip L1 over continuous L2 RF_GND",
       "method": "Hammerstad-Jensen with finite copper thickness correction",
       "status": "REZONIT_DOCUMENT_RECALC_FIELD_SOLVER_AND_COUPON_REQUIRED"
     },
     {
-      "profile": "RF50_SPECIAL_RLD15_L1_L2",
+      "profile": "RO3003_REFERENCE_RLD15",
       "target_ohm": 50.0,
       "layer": "L1",
       "reference": "L2_RF_GND",
-      "material": "RO3003G2, special low-profile or rolled copper option",
+      "material": "Ordinary RO3003 reference case from the Rezonit 76 to 81 GHz article; not a RO3003G2 design input",
       "design_er": 3.03,
       "height_mm": 0.127,
       "copper_mm": 0.015,
@@ -213,7 +219,7 @@
       "mask": "none",
       "topology": "open microstrip L1 over continuous L2 RF_GND",
       "method": "Hammerstad-Jensen cross-check against Rezonit 76 to 81 GHz article",
-      "status": "ALTERNATIVE_ONLY_WRITTEN_FABRICATOR_CONFIRMATION_REQUIRED"
+      "status": "REFERENCE_ONLY_DO_NOT_USE_FOR_RO3003G2_WITHOUT_RECALCULATION"
     },
     {
       "profile": "CLOCK50_L3_L2",
@@ -274,14 +280,14 @@
       "target_ohm": 90.0,
       "layer": "L10",
       "reference": "L9_DIGITAL_GND",
-      "material": "RO3003G2, Rezonit published standard-process assumption",
-      "design_er": 3.16,
+      "material": "RO3003G2, Rogers design Dk at 77 GHz with Rezonit finished-copper screening assumption",
+      "design_er": 3.07,
       "height_mm": 0.127,
       "copper_mm": 0.045,
-      "width_mm": 0.24301,
+      "width_mm": 0.24846,
       "gap_mm": 0.15,
       "calculated_ohm": 90.0,
-      "effective_er": 2.5209,
+      "effective_er": 2.4614,
       "mask": "none in controlled segment",
       "topology": "bottom microstrip differential pair over continuous L9 DIGITAL_GND",
       "method": "Hammerstad-Jensen screening estimate with finite copper thickness and closed-form coupling",
@@ -292,14 +298,14 @@
       "target_ohm": 120.0,
       "layer": "L10",
       "reference": "L9_DIGITAL_GND",
-      "material": "RO3003G2, Rezonit published standard-process assumption",
-      "design_er": 3.16,
+      "material": "RO3003G2, Rogers design Dk at 77 GHz with Rezonit finished-copper screening assumption",
+      "design_er": 3.07,
       "height_mm": 0.127,
       "copper_mm": 0.045,
-      "width_mm": 0.15152,
+      "width_mm": 0.15551,
       "gap_mm": 0.2,
       "calculated_ohm": 120.0,
-      "effective_er": 2.4529,
+      "effective_er": 2.3961,
       "mask": "none in controlled segment",
       "topology": "bottom microstrip differential pair over continuous L9 DIGITAL_GND",
       "method": "Hammerstad-Jensen screening estimate with finite copper thickness and closed-form coupling",
@@ -311,135 +317,135 @@
       "profile": "RF50_FACTORY_ED45_L1_L2",
       "case": "nominal",
       "target_ohm": 50.0,
-      "width_mm": 0.27217,
+      "width_mm": 0.27807,
       "height_mm": 0.127,
       "copper_mm": 0.045,
-      "er": 3.16,
+      "er": 3.07,
       "calculated_ohm": 50.0,
-      "effective_er": 2.5392,
+      "effective_er": 2.479,
       "deviation_pct": 0.0
     },
     {
       "profile": "RF50_FACTORY_ED45_L1_L2",
       "case": "etch_minus_0.015mm",
       "target_ohm": 50.0,
-      "width_mm": 0.25717,
+      "width_mm": 0.26307,
       "height_mm": 0.127,
       "copper_mm": 0.045,
-      "er": 3.16,
-      "calculated_ohm": 51.603,
-      "effective_er": 2.5299,
-      "deviation_pct": 3.206
+      "er": 3.07,
+      "calculated_ohm": 51.578,
+      "effective_er": 2.4703,
+      "deviation_pct": 3.156
     },
     {
       "profile": "RF50_FACTORY_ED45_L1_L2",
       "case": "etch_plus_0.015mm",
       "target_ohm": 50.0,
-      "width_mm": 0.28717,
+      "width_mm": 0.29307,
       "height_mm": 0.127,
       "copper_mm": 0.045,
-      "er": 3.16,
-      "calculated_ohm": 48.499,
-      "effective_er": 2.5482,
-      "deviation_pct": -3.002
+      "er": 3.07,
+      "calculated_ohm": 48.521,
+      "effective_er": 2.4875,
+      "deviation_pct": -2.957
     },
     {
       "profile": "RF50_FACTORY_ED45_L1_L2",
       "case": "dielectric_minus_10pct",
       "target_ohm": 50.0,
-      "width_mm": 0.27217,
+      "width_mm": 0.27807,
       "height_mm": 0.1143,
       "copper_mm": 0.045,
-      "er": 3.16,
-      "calculated_ohm": 46.812,
-      "effective_er": 2.5592,
-      "deviation_pct": -6.377
+      "er": 3.07,
+      "calculated_ohm": 46.797,
+      "effective_er": 2.4982,
+      "deviation_pct": -6.407
     },
     {
       "profile": "RF50_FACTORY_ED45_L1_L2",
       "case": "dielectric_plus_10pct",
       "target_ohm": 50.0,
-      "width_mm": 0.27217,
+      "width_mm": 0.27807,
       "height_mm": 0.1397,
       "copper_mm": 0.045,
-      "er": 3.16,
-      "calculated_ohm": 52.986,
-      "effective_er": 2.5216,
-      "deviation_pct": 5.972
+      "er": 3.07,
+      "calculated_ohm": 53.002,
+      "effective_er": 2.462,
+      "deviation_pct": 6.003
     },
     {
       "profile": "RF50_FACTORY_ED45_L1_L2",
-      "case": "dk_rld_3.03",
+      "case": "ordinary_ro3003_rld_dk_3.03_reference_only",
       "target_ohm": 50.0,
-      "width_mm": 0.27217,
+      "width_mm": 0.27807,
       "height_mm": 0.127,
       "copper_mm": 0.045,
       "er": 3.03,
-      "calculated_ohm": 50.886,
-      "effective_er": 2.4473,
-      "deviation_pct": 1.772
+      "calculated_ohm": 50.275,
+      "effective_er": 2.4507,
+      "deviation_pct": 0.55
     },
     {
       "profile": "RF50_FACTORY_ED45_L1_L2",
-      "case": "dk_ed_3.16",
+      "case": "ordinary_ro3003_ed_dk_3.16_reference_only",
       "target_ohm": 50.0,
-      "width_mm": 0.27217,
+      "width_mm": 0.27807,
       "height_mm": 0.127,
       "copper_mm": 0.045,
       "er": 3.16,
-      "calculated_ohm": 50.0,
-      "effective_er": 2.5392,
-      "deviation_pct": 0.0
+      "calculated_ohm": 49.398,
+      "effective_er": 2.5428,
+      "deviation_pct": -1.204
     },
     {
       "profile": "RF50_FACTORY_ED45_L1_L2",
       "case": "finished_copper_33um",
       "target_ohm": 50.0,
-      "width_mm": 0.27217,
+      "width_mm": 0.27807,
       "height_mm": 0.127,
       "copper_mm": 0.033,
-      "er": 3.16,
-      "calculated_ohm": 50.773,
-      "effective_er": 2.5331,
-      "deviation_pct": 1.547
+      "er": 3.07,
+      "calculated_ohm": 50.767,
+      "effective_er": 2.4732,
+      "deviation_pct": 1.535
     },
     {
       "profile": "RF50_FACTORY_ED45_L1_L2",
       "case": "finished_copper_15um",
       "target_ohm": 50.0,
-      "width_mm": 0.27217,
+      "width_mm": 0.27807,
       "height_mm": 0.127,
       "copper_mm": 0.015,
-      "er": 3.16,
-      "calculated_ohm": 52.214,
-      "effective_er": 2.5217,
-      "deviation_pct": 4.427
+      "er": 3.07,
+      "calculated_ohm": 52.196,
+      "effective_er": 2.4625,
+      "deviation_pct": 4.391
     }
   ],
   "guided_wavelengths": [
     {
       "frequency_ghz": 76.0,
       "lambda0_mm": 3.94464,
-      "lambda_g_mm": 2.47546,
-      "quarter_wave_mm": 0.61886
+      "lambda_g_mm": 2.50534,
+      "quarter_wave_mm": 0.62633
     },
     {
       "frequency_ghz": 77.0,
       "lambda0_mm": 3.89341,
-      "lambda_g_mm": 2.44331,
-      "quarter_wave_mm": 0.61083
+      "lambda_g_mm": 2.4728,
+      "quarter_wave_mm": 0.6182
     },
     {
       "frequency_ghz": 78.5,
       "lambda0_mm": 3.81901,
-      "lambda_g_mm": 2.39662,
-      "quarter_wave_mm": 0.59916
+      "lambda_g_mm": 2.42555,
+      "quarter_wave_mm": 0.60639
     },
     {
       "frequency_ghz": 81.0,
       "lambda0_mm": 3.70114,
-      "lambda_g_mm": 2.32265,
-      "quarter_wave_mm": 0.58066
+      "lambda_g_mm": 2.35069,
+      "quarter_wave_mm": 0.58767
     }
   ],
   "insertion_loss_length_estimate": [
@@ -464,7 +470,7 @@
       "estimated_loss_db": 1.5354
     }
   ],
-  "r10_3_37_rf_routing_observation": {
+  "r10_3_66_rf_routing_observation": {
     "rf_nets": [
       "TI_RX1",
       "TI_RX2",
@@ -497,6 +503,6 @@
     "Antenna series-feed sections are synthesized impedances and must not be replaced by the RF50 profile.",
     "The RF50_FACTORY_ED45 profile is a conservative document-based process assumption, not permission to change every antenna track to one width.",
     "Public Rezonit data does not confirm procurement or processing of this exact ten-layer RO3003G2 hybrid stack. Written fabricator confirmation remains mandatory.",
-    "The strict routing-culture gate is FAIL. Its findings require contextual review and correction before routing can be declared complete."
+    "The raw routing-culture heuristic remains conservative and requires contextual disposition. The revision-specific final engineering conclusion is the governing disposition record."
   ]
 }

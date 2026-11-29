@@ -206,7 +206,11 @@ def _format_story(
     for paragraph in root.findall(".//w:p", NS):
         paragraph_count += 1
         in_table = _in_table(paragraph)
-        heading = False if in_header_footer else _paragraph_is_heading(paragraph, heading_style_ids)
+        heading = (
+            False
+            if in_header_footer or in_table
+            else _paragraph_is_heading(paragraph, heading_style_ids)
+        )
         if heading:
             text_nodes = paragraph.findall(".//w:t", NS)
             if text_nodes:
@@ -400,8 +404,10 @@ def audit_docx(data: bytes) -> dict:
         for index, paragraph in enumerate(root.findall(".//w:p", NS), start=1):
             paragraph_count += 1
             in_table = _in_table(paragraph)
-            heading = False if in_header_footer else _paragraph_is_heading(
-                paragraph, heading_style_ids
+            heading = (
+                False
+                if in_header_footer or in_table
+                else _paragraph_is_heading(paragraph, heading_style_ids)
             )
             table_paragraph_count += int(in_table)
             heading_count += int(heading)

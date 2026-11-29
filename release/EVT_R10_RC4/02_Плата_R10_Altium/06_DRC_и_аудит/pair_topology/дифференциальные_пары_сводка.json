@@ -1,0 +1,41 @@
+{
+  "schema": "R10-PAIR-TOPOLOGY-INVENTORY-001",
+  "revision": "R10.3.66",
+  "source": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/RADAR_D79_POWER_24V_v0.9.3.66_R10_3_66_RO3003G2_DK_CONTRACT_ASCII.PcbDoc",
+  "production_authority": "NOT_AUTHORIZED",
+  "scope": "Coordinate inventory for differential-pair review. Electrical validation remains separate.",
+  "summary": [
+    {
+      "net": "USB_DP",
+      "tracks": 20,
+      "vias": 6,
+      "pads": 3,
+      "track_length_mm": 65.505014,
+      "layers": "BOTTOM;MID8"
+    },
+    {
+      "net": "USB_DM",
+      "tracks": 24,
+      "vias": 7,
+      "pads": 3,
+      "track_length_mm": 65.277022,
+      "layers": "BOTTOM;MID8"
+    },
+    {
+      "net": "RADAR_CANH",
+      "tracks": 23,
+      "vias": 8,
+      "pads": 5,
+      "track_length_mm": 40.434842,
+      "layers": "BOTTOM;MID8"
+    },
+    {
+      "net": "RADAR_CANL",
+      "tracks": 22,
+      "vias": 7,
+      "pads": 5,
+      "track_length_mm": 42.28306,
+      "layers": "BOTTOM;MID8"
+    }
+  ]
+}

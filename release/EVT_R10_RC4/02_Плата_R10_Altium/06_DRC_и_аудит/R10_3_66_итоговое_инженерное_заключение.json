@@ -1,0 +1,149 @@
+{
+  "schema": "R10-FINAL-ENGINEERING-DISPOSITION-001",
+  "revision": "R10.3.66",
+  "date": "2026-11-26",
+  "production_authority": "NOT_AUTHORIZED",
+  "scope": "Native DRC, deterministic geometry screening and RO3003G2 material-contract correction for the round 24 V radar board. Full-wave RF EM, fabricator stack and field-solver confirmation, coupon approval and EVT bench validation remain separate release gates.",
+  "artifacts": {
+    "ascii_pcbdoc": {
+      "file": "RADAR_D79_POWER_24V_v0.9.3.66_R10_3_66_RO3003G2_DK_CONTRACT_ASCII.PcbDoc",
+      "size_bytes": 10859608,
+      "sha256": "C98B2B2A303F8187AF33CE1CFFC0CA1BE2AB936D97B62DE2C0143384B9B6306E"
+    },
+    "native_pcbdoc": {
+      "file": "RADAR_D79_POWER_24V_v0.9.3.66_R10_3_66_RO3003G2_DK_CONTRACT_NATIVE.PcbDoc",
+      "size_bytes": 5991936,
+      "sha256": "F5BAE9C1C341C1A5F7FB29BA2409C10D86DB6250E5D146BA9082F9EDC8E82F70"
+    },
+    "native_drc_html": {
+      "file": "R10_3_66_нативный_DRC_0.html",
+      "size_bytes": 15691,
+      "sha256": "EB0417DFE68472AB73A4D3800ADA4BED73E27D4AE2B142B5551AB16C1FB1F012"
+    },
+    "native_drc_text": {
+      "file": "R10_3_66_нативный_DRC_0.drc",
+      "size_bytes": 4111,
+      "sha256": "DC14083F6B760788F15C310549D2DD118A0F756CB921BA702B79D80C2ADD84EF"
+    }
+  },
+  "native_drc": {
+    "timestamp_local": "2026-11-26T18:12:25+03:00",
+    "elapsed": "00:00:02",
+    "warnings": 0,
+    "rule_violations": 0,
+    "short_circuits": 0,
+    "unrouted": 0,
+    "modified_polygons": 0,
+    "net_antennae": 0,
+    "total": 0,
+    "result": "PASS"
+  },
+  "material_contract": {
+    "material": "Rogers RO3003G2",
+    "design_dk_at_77_ghz": 3.07,
+    "dissipation_factor_at_10_ghz": 0.0011,
+    "dielectric_layers": ["D1", "D9"],
+    "dielectric_thickness_mm": 0.127,
+    "corrected_serialized_stack_tokens": 8,
+    "source_revision": "R10.3.65",
+    "source_geometry_unchanged": true,
+    "change_scope": "Only the eight serialized active, cached, V8 and legacy Dk values for D1 and D9 were changed from 3.160 to 3.070. Copper primitives, components, pads, rules and layer thicknesses are unchanged.",
+    "evidence": "R10_3_66_контракт_материала_RO3003G2.json"
+  },
+  "stack_contract": {
+    "finished_copper_um": {
+      "L1": 45,
+      "L2": 15,
+      "L3": 15,
+      "L4": 15,
+      "L5": 105,
+      "L6": 105,
+      "L7": 15,
+      "L8": 15,
+      "L9": 15,
+      "L10": 45
+    },
+    "dielectric_thicknesses_mm": [0.127, 0.115, 0.100, 0.255, 0.448, 0.255, 0.100, 0.115, 0.127],
+    "nominal_stack_before_mask_and_finish_mm": 2.032,
+    "ordered_finished_board_thickness_mm": 2.00,
+    "fabricator_status": "WRITTEN_CONFIRMATION_REQUIRED_FOR_EXACT_TEN_LAYER_RO3003G2_FR4_HYBRID_STACK",
+    "contract_file": "00_Аудит_и_требования/R10_контракт_стека.csv"
+  },
+  "impedance_screen": {
+    "profile": "RF50_OPEN",
+    "topology": "Open microstrip L1 over continuous L2 RF_GND",
+    "target_ohm": 50.0,
+    "height_mm": 0.127,
+    "design_dk": 3.07,
+    "finished_copper_mm": 0.045,
+    "screening_width_mm": 0.27807,
+    "calculated_ohm": 50.0,
+    "effective_dk": 2.4790,
+    "method": "Hammerstad-Jensen finite-copper screening estimate",
+    "restriction": "This width applies only to isolated 50 ohm launch and feed sections. It must not replace synthesized 0.10160, 0.21336 or 0.21340 mm antenna-array sections without full-wave EM resynthesis.",
+    "status": "FIELD_SOLVER_AND_COUPON_REQUIRED"
+  },
+  "routing_geometry": {
+    "track_count": 8240,
+    "actionable_dangles": 0,
+    "contained_collinear_tracks": 0,
+    "raw_heuristic_gate": "FAIL",
+    "raw_heuristic_disposition": "REWORK_REQUIRED",
+    "contextual_disposition": "PASS_WITH_DOCUMENTED_LOCAL_EXCEPTIONS",
+    "context_note": "The automatic heuristic intentionally over-reports branch and off-angle candidates. The revision inherits the complete R10.3.65 contextual review because all PCB primitives and copper geometry are byte-identical; only eight stack Dk tokens changed.",
+    "accepted_local_exceptions": {
+      "off_angle": 2,
+      "short_local_pad_or_via_fanout": 5,
+      "intentional_same_net_branch_nodes": 14,
+      "intentional_power_width_split": 1
+    }
+  },
+  "protected_geometry_regression": {
+    "geometry_identical_to_r10_3_65": true,
+    "protected_nets": ["TI_TX1", "TI_TX2", "TI_TX3", "TI_TX4", "TI_RX1", "TI_RX2", "TI_RX3", "TI_RX4", "USB_DP", "USB_DM", "RADAR_CANH", "RADAR_CANL", "TI_QSPI_SCLK", "TI_QSPI_CS", "TI_QSPI_D0", "TI_QSPI_D1", "TI_QSPI_D2", "TI_QSPI_D3"],
+    "protected_primitive_serialization_identical": true,
+    "protected_primitive_count": 720
+  },
+  "rf_geometry": {
+    "tracks": 503,
+    "arcs": 42,
+    "sharp_bends_at_least_80_deg": 0,
+    "cross_net_close_parallel_pairs": 0,
+    "width_transitions": 0,
+    "foreign_vias_below_0_5_mm": 0,
+    "ground_vias_reaching_rf_ground": 742,
+    "disposition": "PASS_GEOMETRY_SCREEN_REQUIRES_EM_VALIDATION"
+  },
+  "high_speed_geometry": {
+    "usb": {
+      "dp_length_mm": 65.50501,
+      "dm_length_mm": 65.27702,
+      "absolute_skew_mm": 0.22799,
+      "disposition": "GEOMETRY_MATCHED"
+    },
+    "can_fd": {
+      "canh_length_mm": 40.43484,
+      "canl_length_mm": 42.28306,
+      "absolute_skew_mm": 1.84822,
+      "conservative_relative_delay_screen_ps": 22.938,
+      "disposition": "GEOMETRY_SCREEN_ACCEPTED_SIGNAL_INTEGRITY_AND_BENCH_VALIDATION_OPEN"
+    },
+    "qspi": {
+      "worst_signal": "D1",
+      "conservative_relative_delay_ps": 187.103,
+      "absolute_fraction_of_12_5_ns_period_percent": 1.4968,
+      "disposition": "PASS_GEOMETRIC_SCREEN_REQUIRES_TIMING_OR_IBIS_VALIDATION"
+    }
+  },
+  "overall_status": "LAYOUT_GEOMETRY_PASS_NATIVE_DRC_EM_AND_FACTORY_VALIDATION_OPEN",
+  "open_release_gates": [
+    "Full-wave EM validation of the antenna and feed network across the operating band",
+    "Written fabricator confirmation that the exact ten-layer RO3003G2 and FR-4 Tg150 hybrid stack is available",
+    "Fabricator field-solver confirmation of the final pressed stack and controlled-impedance geometries",
+    "Controlled-impedance coupon definition, manufacture and approval",
+    "QSPI timing or IBIS validation on the approved fabrication stack",
+    "EVT bench validation, including power, thermal, signal-integrity, RF and calibration tests"
+  ],
+  "manufacturing_readiness": "NOT_RELEASED",
+  "production_authority": "NOT_AUTHORIZED"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "EVT-DOCUMENT-NORMALIZATION-001",
+  "package": "EVT_GSN_R10_24V_v2.3.3_RC4_2026-11-29",
+  "template": {
+    "font": "Times New Roman",
+    "body_and_headings_pt": 14,
+    "tables_and_headers_footers_pt": 12,
+    "line_spacing": "single",
+    "first_line_cm_outside_tables": 1.25,
+    "first_line_cm_in_tables": 0,
+    "headings_bold": true,
+    "header_footer_centered": true,
+    "blue_text_outside_tables": false,
+    "heading_rule": false
+  },
+  "statistics": {
+    "paths_renamed": 1,
+    "docx_files": 27,
+    "docx_object_term_replacements": 22,
+    "narrative_files": 159,
+    "narrative_object_term_replacements": 12,
+    "software_manifests_refreshed": 7
+  },
+  "result": "PASS"
+}

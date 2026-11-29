@@ -1,0 +1,88 @@
+{
+  "schema": "R10-QSPI-TIMING-SCREEN-001",
+  "revision": "R10.3.66",
+  "production_authority": "NOT_AUTHORIZED",
+  "interface": {
+    "controller": "AWR2944P",
+    "flash": "GD25B64CWAG",
+    "screened_clock_frequency_mhz": 80,
+    "clock_period_ps": 12500
+  },
+  "conservative_model": {
+    "propagation_delay_ps_per_mm": 7,
+    "incremental_via_penalty_ps": 10,
+    "note": "The model intentionally overestimates geometric delay and does not include package, buffer, temperature, process, or load variation."
+  },
+  "path_results": [
+    {
+      "signal": "SCLK",
+      "geometric_path_mm": 20.54281,
+      "vias": 6,
+      "relative_to_sclk_mm": 0,
+      "relative_via_count": 0,
+      "conservative_relative_delay_ps": 0,
+      "absolute_fraction_of_clock_period_percent": 0
+    },
+    {
+      "signal": "D0",
+      "geometric_path_mm": 34.16313,
+      "vias": 7,
+      "relative_to_sclk_mm": 13.62032,
+      "relative_via_count": 1,
+      "conservative_relative_delay_ps": 105.342,
+      "absolute_fraction_of_clock_period_percent": 0.8427
+    },
+    {
+      "signal": "D1",
+      "geometric_path_mm": 44.41472,
+      "vias": 8,
+      "relative_to_sclk_mm": 23.87191,
+      "relative_via_count": 2,
+      "conservative_relative_delay_ps": 187.103,
+      "absolute_fraction_of_clock_period_percent": 1.4968
+    },
+    {
+      "signal": "D2",
+      "geometric_path_mm": 25.55652,
+      "vias": 7,
+      "relative_to_sclk_mm": 5.01371,
+      "relative_via_count": 1,
+      "conservative_relative_delay_ps": 45.096,
+      "absolute_fraction_of_clock_period_percent": 0.3608
+    },
+    {
+      "signal": "D3",
+      "geometric_path_mm": 34.51889,
+      "vias": 8,
+      "relative_to_sclk_mm": 13.97608,
+      "relative_via_count": 2,
+      "conservative_relative_delay_ps": 117.833,
+      "absolute_fraction_of_clock_period_percent": 0.9427
+    }
+  ],
+  "worst_geometric_case": {
+    "signal": "D1",
+    "geometric_path_mm": 44.41472,
+    "vias": 8,
+    "relative_to_sclk_mm": 23.87191,
+    "relative_via_count": 2,
+    "conservative_relative_delay_ps": 187.103,
+    "absolute_fraction_of_clock_period_percent": 1.4968
+  },
+  "disposition": "PASS_GEOMETRIC_SCREEN_REQUIRES_TIMING_OR_IBIS_VALIDATION",
+  "evidence": [
+    {
+      "source": "https://www.ti.com/lit/ds/symlink/awr2944p.pdf",
+      "use": "AWR2944P QSPI timing and 12.5 ns minimum clock-cycle screen"
+    },
+    {
+      "source": "https://www.gigadevice.com/product/flash/spi-nor-flash/gd25b64c",
+      "use": "GD25B64C family frequency capability"
+    }
+  ],
+  "limitations": [
+    "This screen does not prove setup or hold margin.",
+    "The selected GD25B64CWAG ordering code and temperature grade must be verified against the controlled procurement specification.",
+    "Final validation requires the factory stack propagation model and either IBIS timing simulation or measurement on the EVT board."
+  ]
+}

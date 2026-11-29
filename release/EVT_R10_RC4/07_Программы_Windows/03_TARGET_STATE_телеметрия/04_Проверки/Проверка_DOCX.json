@@ -1,0 +1,13 @@
+{
+  "schema": "docx-format-verification-v1",
+  "status": "PASS",
+  "document": "Интерфейс_TARGET_STATE_v1.0.0.docx",
+  "rendered_pages_reviewed": 6,
+  "counts": {
+    "body_paragraphs": 22,
+    "table_paragraphs": 244,
+    "header_footer_paragraphs": 1,
+    "runs": 267
+  },
+  "findings": []
+}

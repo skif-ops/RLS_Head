@@ -1,0 +1,28 @@
+{
+  "schema": "targetstate-test-summary-v1",
+  "date": "2026-11-06",
+  "status": "PASS",
+  "python_protocol_tests": {
+    "passed": 5,
+    "failed": 0,
+    "log": "Журнал_Python_тестов.txt"
+  },
+  "c_golden_tests": {
+    "passed": 12,
+    "failed": 0,
+    "log": "Журнал_C_тестов.txt",
+    "executable": "test_hil_r1.exe"
+  },
+  "cmake_ctest": {
+    "targets_passed": 1,
+    "targets_failed": 0
+  },
+  "scope": "Host-side protocol, tracking-state serialization and deterministic tracker tests only",
+  "not_verified": [
+    "AWR2944P application firmware",
+    "target hardware UART",
+    "target hardware CAN-FD",
+    "RF measurements",
+    "production readiness"
+  ]
+}

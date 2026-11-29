@@ -1,7 +1,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { FileBlob, SpreadsheetFile, Workbook } from "@oai/artifact-tool";
+import { pathToFileURL } from "node:url";
+
+const artifactToolPath = process.env.CODEX_ARTIFACT_TOOL;
+if (!artifactToolPath) throw new Error("CODEX_ARTIFACT_TOOL must point to the bundled artifact_tool.mjs");
+const { FileBlob, SpreadsheetFile, Workbook } = await import(pathToFileURL(artifactToolPath).href);
 
 const repo = "C:/Users/skifn/.codex/.chatgpt-projects/g-p-6a9feb917c48819182ec25e1ef55310c/RLS_Head-git";
 const calcDir = path.join(
@@ -11,6 +15,10 @@ const calcDir = path.join(
 const outputPath = path.join(calcDir, "R10_расчет_импеданса.xlsx");
 const previewDir = path.join(repo, "build-cad/.r10_impedance_preview");
 const json = JSON.parse(await fs.readFile(path.join(calcDir, "R10_расчет_импеданса.json"), "utf8"));
+const conclusion = JSON.parse(await fs.readFile(path.join(
+  repo,
+  "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_66/R10_3_66_итоговое_инженерное_заключение.json",
+), "utf8"));
 
 const wb = Workbook.create();
 const summary = wb.worksheets.add("Итоги");
@@ -68,7 +76,16 @@ function statusRu(status) {
   if (status === "ALTERNATIVE_ONLY_WRITTEN_FABRICATOR_CONFIRMATION_REQUIRED") {
     return "Альтернативный вариант. Требуется письменное подтверждение изготовителя";
   }
+  if (status === "REFERENCE_ONLY_DO_NOT_USE_FOR_RO3003G2_WITHOUT_RECALCULATION") {
+    return "Справочный вариант обычного RO3003. Для RO3003G2 не применять";
+  }
   return status;
+}
+
+function sensitivityCaseRu(value) {
+  if (value === "ordinary_ro3003_rld_dk_3.03_reference_only") return "RO3003 RLD Dk 3,03, справочно";
+  if (value === "ordinary_ro3003_ed_dk_3.16_reference_only") return "RO3003 ED Dk 3,16, справочно";
+  return value;
 }
 
 function topologyRu(topology) {
@@ -80,7 +97,7 @@ function topologyRu(topology) {
     .replace("bottom microstrip differential pair over continuous L9 DIGITAL_GND", "Нижняя микрополосковая дифференциальная пара L10 над сплошным L9 DIGITAL_GND");
 }
 
-setTitle(summary, "A2", "Пересчет импеданса платы R10.3.37 по документам Резонита");
+setTitle(summary, "A2", "Предварительный расчет импеданса платы R10.3.66");
 summary.getRange("A4:B13").values = [
   ["Ревизия", json.revision],
   ["Допуск к производству", json.production_authority],
@@ -88,10 +105,10 @@ summary.getRange("A4:B13").values = [
   ["Номинальная сумма стека до маски и финиша, мм", json.nominal_stack_thickness_before_mask_finish_mm],
   ["СВЧ-ламинат", "RO3003G2 0,127 мм; тип и шероховатость меди подтверждает изготовитель"],
   ["Опорный слой СВЧ", "L2 RF_GND"],
-  ["Нативный DRC R10.3.37", `${json.native_validation.rule_violations} нарушений, ${json.native_validation.warnings} предупреждений`],
+  ["Нативный DRC R10.3.66", `${json.native_validation.rule_violations} нарушений, ${json.native_validation.warnings} предупреждений`],
   ["Неразведенные соединения", json.native_validation.unrouted_net_violations],
   ["SHA-256 бинарного PcbDoc", json.native_validation.native_pcbdoc.sha256],
-  ["Строгий аудит трассировки", `${json.routing_culture_validation.gate}: ${json.routing_culture_validation.counts.junctions_hard_rework} жестких замечаний по узлам, ${json.routing_culture_validation.counts.long_off_angle_segments} длинных неортогональных сегментов`],
+  ["Инженерное заключение", conclusion.overall_status],
 ];
 setTableBody(summary.getRange("A4:B13"));
 summary.getRange("A4:A13").format.font = { name: fontName, size: 10, bold: true, color: "#000000" };
@@ -128,12 +145,12 @@ setTableBody(summary.getRange(`A16:H${summaryProfilesEnd}`));
 summary.getRange(`B16:B${summaryProfilesEnd}`).format.numberFormat = "0.0";
 summary.getRange(`E16:G${summaryProfilesEnd}`).format.numberFormat = "0.00000";
 summary.getRange(`A${summaryNotesStart}:B${summaryNotesEnd}`).values = [
-  ["Статус трассировки", "DRC 0, но строгий геометрический контроль не пройден. Полное соответствие требованиям ГОСТ, IPC и инженерной культуры не подтверждено."],
+  ["Статус трассировки", "Нативный DRC 0 и контекстный контроль геометрии пройдены. Электродинамическая проверка, расчет изготовителя, купон и стенд EVT остаются обязательными."],
   ["Медь", "Приняты 45 мкм на внешних и 15 мкм на сигнальных и опорных внутренних слоях. Силовые PWR_A и PWR_B сохранены 105 мкм по расчету тока 24 В."],
   ["Критический допуск", "Толщина D1 0,127 мм, итоговая медь, Dk и модель подтрава должны быть подтверждены изготовителем."],
   ["Контроль заказа", "В заказ включить контролируемый импеданс, купон, отчет измерений и фактический прессованный стек."],
   ["Ограничение", "Размеры последовательных секций антенной решетки определяются электродинамической моделью, а не профилем RF50."],
-  ["СВЧ рисунок R10.3.37", "Наблюдаемые ширины 0,10160, 0,21336 и 0,21340 мм нельзя автоматически заменять на RF50."],
+  ["СВЧ рисунок R10.3.66", "Наблюдаемые ширины 0,10160, 0,21336 и 0,21340 мм нельзя автоматически заменять на RF50."],
 ];
 setTableBody(summary.getRange(`A${summaryNotesStart}:B${summaryNotesEnd}`));
 summary.getRange(`A${summaryNotesStart}:A${summaryNotesEnd}`).format.font = { name: fontName, size: 10, bold: true, color: "#000000" };
@@ -248,7 +265,7 @@ setHeader(sensitivity.getRange("A4:I4"));
 json.rf_sensitivity.forEach((row, index) => {
   const r = 5 + index;
   sensitivity.getRange(`A${r}:F${r}`).values = [[
-    row.case,
+    sensitivityCaseRu(row.case),
     row.width_mm,
     row.height_mm,
     row.copper_mm,
@@ -298,7 +315,7 @@ stack.getRange(`C5:C${totalRow}`).format.numberFormat = "0.000";
 stack.getRange(`A${totalRow + 2}:B${totalRow + 5}`).values = [
   ["Требование", "Значение"],
   ["Готовая толщина", "2,00 мм"],
-  ["Публичный допуск Резонита", "не более ±0,30 мм для МПП свыше 1,5 до 3,0 мм"],
+  ["Справочный публичный допуск", "не более ±0,30 мм для МПП свыше 1,5 до 3,0 мм; договорной допуск подтверждает изготовитель"],
   ["Окончательная фиксация", "После расчета прессованного стека изготовителем"],
 ];
 setHeader(stack.getRange(`A${totalRow + 2}:B${totalRow + 2}`));
@@ -317,7 +334,7 @@ sources.getRange("A5:D11").values = [
   ["Rogers RO3003G2 Data Sheet", "Dk 3,07 при 77 ГГц, Df 0,0011, 0,127 мм", "Материал и оценка потерь", json.material_source_url],
   ["Резонит типовые сборки", "2116 0,115 мм, 7628 0,193 мм, стандартные ядра", "Округление стека до производственных толщин", json.fabricator_source_url],
   ["Резонит, толщина меди", "45 мкм внешняя и 15 мкм внутренняя для типовой МПП с базовой фольгой 18 мкм", "Основной пересчет геометрии", json.fabricator_copper_source_url],
-  ["Резонит, диапазон 76...81 ГГц", "Dk 3,03 для RLD и 3,16 для ED; влияние толщины и шероховатости", "Проверка RF50", json.fabricator_77ghz_article_url],
+  ["Резонит, диапазон 76...81 ГГц", "Обычный RO3003: Dk 3,03 для RLD и 3,16 для ED; влияние толщины и шероховатости", "Справочная чувствительность. Не входной параметр RO3003G2", json.fabricator_77ghz_article_url],
   ["Резонит, оформление заказа", "Стек, сигнальные и опорные слои, таблица сопротивлений", "Задание изготовителю", json.fabricator_order_source_url],
   ["Резонит, контроль импеданса", "Инструментальная проверка и купон", "Подтверждение готовой партии", json.fabricator_impedance_source_url],
   ["Резонит, правила конструкции", "Толщина препрега относительно суммы соседних медных фольг", "Проверка пакетов D4, D5 и D6 вокруг силовой меди 105 мкм", json.fabricator_construction_rules_url],
@@ -328,7 +345,7 @@ sources.getRange("A13:B17").values = [
   ["Модель", "Замкнутая модель Hammerstad-Jensen, не полевой решатель"],
   ["Дифференциальные пары", "Начальная оценка связи, окончательная геометрия по расчету изготовителя"],
   ["СВЧ-антенна", "Последовательные секции и фидеры требуют полного электродинамического расчета"],
-  ["Производственный статус", "DRC 0 закрыт, строгий аудит трассировки FAIL. NOT_AUTHORIZED до исправления геометрии, полевого расчета, купона, EM проверки и проверки изготовителем"],
+  ["Производственный статус", "Нативный DRC 0 закрыт. NOT_AUTHORIZED сохраняется до электродинамической проверки, расчета изготовителя, купона и стендовой проверки EVT"],
 ];
 setHeader(sources.getRange("A13:B13"));
 setTableBody(sources.getRange("A14:B17"));
