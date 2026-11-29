@@ -1,0 +1,107 @@
+{
+  "schema": "R10-RF-TANGENT-AUDIT-001",
+  "revision": "R10.3.72",
+  "source": {
+    "path": "C:\\Users\\skifn\\.codex\\.chatgpt-projects\\g-p-6a9feb917c48819182ec25e1ef55310c\\RLS_Head-git\\hardware\\radar\\altium\\RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK\\01_Исходник_Altium\\RADAR_D79_POWER_24V_v0.9.3.72_R10_3_72_RF_MICROVIA_FENCE_ASCII.PcbDoc",
+    "sha256": "55c96eef4c8e699102e37168a4d815ebb1fed21efedcaba35ddd36438ce6ab80"
+  },
+  "criteria": {
+    "junction_tolerance_mm": 0.04,
+    "maximum_tangent_error_deg": 10.0
+  },
+  "counts": {
+    "rf_nets": 8,
+    "track_arc_endpoints": 1104,
+    "junction_groups": 608,
+    "confirmed_non_tangent_junctions": 0,
+    "branch_junctions_for_review": 8,
+    "dangling_endpoints": 0
+  },
+  "plot_status": "SKIPPED_MATPLOTLIB_NOT_INSTALLED",
+  "confirmed_non_tangent_junctions": [],
+  "branch_junctions_for_review": [
+    {
+      "group": 12,
+      "net": "TI_RX1",
+      "x_mm": 36.535708,
+      "y_mm": 55.711672,
+      "incident_count": 3,
+      "tangent_error_deg": "",
+      "status": "REVIEW_BRANCH",
+      "primitives": "Track:4158:start;Track:4156:end;Track:4157:end"
+    },
+    {
+      "group": 88,
+      "net": "TI_RX2",
+      "x_mm": 38.435709,
+      "y_mm": 55.711672,
+      "incident_count": 3,
+      "tangent_error_deg": "",
+      "status": "REVIEW_BRANCH",
+      "primitives": "Track:4216:end;Track:4217:start;Track:4215:end"
+    },
+    {
+      "group": 164,
+      "net": "TI_RX3",
+      "x_mm": 40.335708,
+      "y_mm": 55.711672,
+      "incident_count": 3,
+      "tangent_error_deg": "",
+      "status": "REVIEW_BRANCH",
+      "primitives": "Track:4274:end;Track:4275:end;Track:4276:start"
+    },
+    {
+      "group": 238,
+      "net": "TI_RX4",
+      "x_mm": 42.235709,
+      "y_mm": 55.711672,
+      "incident_count": 3,
+      "tangent_error_deg": "",
+      "status": "REVIEW_BRANCH",
+      "primitives": "Track:4334:end;Track:4335:start;Track:4333:end"
+    },
+    {
+      "group": 322,
+      "net": "TI_TX1",
+      "x_mm": 49.01534,
+      "y_mm": 55.888171,
+      "incident_count": 3,
+      "tangent_error_deg": "",
+      "status": "REVIEW_BRANCH",
+      "primitives": "Track:4393:end;Track:4394:start;Track:4392:end"
+    },
+    {
+      "group": 398,
+      "net": "TI_TX2",
+      "x_mm": 52.933341,
+      "y_mm": 59.023171,
+      "incident_count": 3,
+      "tangent_error_deg": "",
+      "status": "REVIEW_BRANCH",
+      "primitives": "Track:4451:end;Track:4452:end;Track:4453:start"
+    },
+    {
+      "group": 474,
+      "net": "TI_TX3",
+      "x_mm": 56.85234,
+      "y_mm": 55.888171,
+      "incident_count": 3,
+      "tangent_error_deg": "",
+      "status": "REVIEW_BRANCH",
+      "primitives": "Track:4512:start;Track:4510:end;Track:4511:end"
+    },
+    {
+      "group": 546,
+      "net": "TI_TX4",
+      "x_mm": 64.68934,
+      "y_mm": 55.888171,
+      "incident_count": 3,
+      "tangent_error_deg": "",
+      "status": "REVIEW_BRANCH",
+      "primitives": "Track:4570:end;Track:4571:start;Track:4569:end"
+    }
+  ],
+  "dangling_endpoints": [],
+  "status": "PASS",
+  "production_authority": "NOT_AUTHORIZED"
+}

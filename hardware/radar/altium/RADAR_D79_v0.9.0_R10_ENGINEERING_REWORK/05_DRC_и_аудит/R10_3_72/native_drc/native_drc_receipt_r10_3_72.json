@@ -1,0 +1,73 @@
+{
+  "schema": "R10-NATIVE-DRC-RECEIPT-001",
+  "revision": "R10.3.72",
+  "checked_at_local": "2026-11-29T17:36:34+03:00",
+  "verification": {
+    "application": "Altium Designer",
+    "source_kind": "native binary PcbDoc",
+    "polygons_repoured_before_drc": true,
+    "full_drc_run": true,
+    "elapsed": "00:00:02",
+    "warnings": 0,
+    "rule_violations": 0,
+    "waived_violations": 0,
+    "unrouted_net_violations": 0,
+    "short_circuit_violations": 0,
+    "modified_polygon_violations": 0,
+    "net_antennae_violations": 0
+  },
+  "source_files": {
+    "native_pcbdoc": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/RADAR_D79_POWER_24V_v0.9.3.72_R10_3_72_RF_MICROVIA_FENCE_NATIVE.PcbDoc",
+      "sha256": "0debde9df1d7b5f488734fea0eb50308301bc86f3c0ccf7f840b73c1b644c14c"
+    },
+    "ascii_pcbdoc": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/RADAR_D79_POWER_24V_v0.9.3.72_R10_3_72_RF_MICROVIA_FENCE_ASCII.PcbDoc",
+      "sha256": "55c96eef4c8e699102e37168a4d815ebb1fed21efedcaba35ddd36438ce6ab80"
+    }
+  },
+  "native_drc_evidence": {
+    "html": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_72/native_drc/Design Rule Check - R10.3.72 - PASS.html",
+      "sha256": "92e89ab68881c15291233ad5395595f8b8967805c48e601b44a22041aa216902"
+    },
+    "text_report": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_72/native_drc/Design Rule Check - R10.3.72 - PASS.drc",
+      "sha256": "47a8f3f45a944b612a8e2ecb3e003486ec667db1ad06a256d50fabf8d837da11"
+    }
+  },
+  "independent_rf_geometry": {
+    "tangent_audit": {
+      "status": "PASS",
+      "rf_nets": 8,
+      "confirmed_non_tangent_junctions": 0,
+      "dangling_endpoints": 0,
+      "expected_center_feed_branches": 8,
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_72/rf_tangent_audit/R10_3_72_аудит_касательных.json",
+      "sha256": "2a5980d2de76144955ed266070667f05b2c2bd04ebd138f06a1628bc15f90257"
+    },
+    "ti_tx1_via_fence_audit": {
+      "status": "PASS",
+      "maximum_allowed_pitch_mm": 0.7,
+      "maximum_left_pitch_mm": 0.6187790224590737,
+      "maximum_right_pitch_mm": 0.6786608633422073,
+      "nominal_rf_edge_to_via_edge_gap_mm": 0.33842068,
+      "required_rf_edge_to_via_edge_gap_mm": 0.254,
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_72/rf_via_fence/rf_via_fence_audit_r10_3_72.json",
+      "sha256": "33cb161bb0b6061bb3788c53c437757b01f5ed4a74bd00a177d3e079a38c77bc"
+    }
+  },
+  "closed_without_physical_board": [
+    "The native PcbDoc passes the configured Altium DRC after a complete polygon repour.",
+    "All eight RF nets have no confirmed non-tangent two-primitive junctions and no dangling RF endpoints.",
+    "The TI_TX1 coplanar-ground via fence meets the 0.70 mm maximum pitch over the active top-copper interval.",
+    "The added ground microvias terminate on MID1 RF_GND and do not create Net Antennae violations."
+  ],
+  "open_external_gates": [
+    "Full-wave EM validation of the exact package launch, feeder, antenna, enclosure and radome on the approved factory stack.",
+    "Fabricator field-solver confirmation of the pressed stack, copper thickness, etch compensation, roughness and impedance coupon.",
+    "Measured S-parameters, coupling, gain, efficiency, radiation pattern and angle calibration on assembled hardware.",
+    "Thermal, assembly-tolerance and radome-detuning correlation during EVT."
+  ],
+  "production_authority": "NOT_AUTHORIZED"
+}
