@@ -1,0 +1,53 @@
+{
+  "schema": "R10-NATIVE-ERC-CLOSURE-001",
+  "revision": "R10.3.66",
+  "date": "2026-11-29",
+  "timestamp_local": "2026-11-29T12:08:44+03:00",
+  "tool": "Altium Designer 26.11.1",
+  "project": "hardware/radar/altium/RADAR_D79_v0.8.0_R9/02_Схема_Altium/RADAR_D79_24V_R10_3_66_EQUIVALENCE.PrjPcb",
+  "native_compile": {
+    "result": "PASS",
+    "message": "Compile successful: no errors found.",
+    "errors": 0,
+    "warnings": 9,
+    "information_messages": 1
+  },
+  "warning_disposition": {
+    "accepted_intentional": 9,
+    "unresolved": 0,
+    "evidence": "R10_3_66_предупреждения_ERC_2026-11-29.csv",
+    "classes": {
+      "intentional_source_to_mcu_io": 3,
+      "intentional_clock_source_to_mcu_io": 1,
+      "passive_series_segment": 1,
+      "passive_bias_or_sense": 4
+    }
+  },
+  "single_pin_net_policy": {
+    "altium_rule": "Nets with only one pin",
+    "project_parameter": "[Electrical Rules Check] Type59=0",
+    "reason": "Intentional one-pin, reserved, test and printed RF endpoints are governed by the separate reviewed disposition manifest instead of blanket schematic markers.",
+    "manifest": "hardware/radar/altium/RADAR_D79_v0.8.0_R9/02_Схема_Altium/R9_single_pin_dispositions.csv",
+    "manifest_rows": 95,
+    "fixed_aliases": 11,
+    "intentional_or_dnp_endpoints": 84,
+    "generated_no_erc_markers_remaining": 0
+  },
+  "independent_control": {
+    "warning_rows_match_altium_count": true,
+    "warning_rows_with_open_disposition": 0,
+    "pin_contracts_verified_for_can_imu_and_hse": true,
+    "usb_passive_input_dispositions_verified": true,
+    "uart_series_resistor_connectivity_verified": true,
+    "repaired_sheet_dangling_wire_end_rows": 0,
+    "repaired_sheet_unattached_label_rows": 0,
+    "repaired_sheets": [
+      "01_10_POWER_INPUT.SchDoc",
+      "16_Radar_service_USB_and_boot.SchDoc",
+      "19_Radar_12V_to_3V3.SchDoc"
+    ]
+  },
+  "scope_limit": "This result closes native schematic compilation and the listed ERC warning review only. It does not replace PCB DRC, full-wave RF validation, fabricator stack confirmation, controlled-impedance coupon approval or EVT bench validation.",
+  "manufacturing_readiness": "NOT_RELEASED",
+  "production_authority": "NOT_AUTHORIZED"
+}
