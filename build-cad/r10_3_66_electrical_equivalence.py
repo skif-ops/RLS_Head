@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -85,10 +86,23 @@ def write_csv(path: Path, rows: list[dict[str, object]], columns: list[str]) -> 
         writer.writerows(rows)
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--r10", type=Path, default=R10)
+    parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--revision", default="R10.3.66")
+    parser.add_argument("--date", default="2026-11-28")
+    parser.add_argument("--stem", default="R10_3_66")
+    return parser.parse_args()
+
+
 def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
+    args = parse_args()
+    r10_path = args.r10 if args.r10.is_absolute() else REPO / args.r10
+    out_path = args.out if args.out.is_absolute() else REPO / args.out
+    out_path.mkdir(parents=True, exist_ok=True)
     r9 = parse_board(R9)
-    r10 = parse_board(R10)
+    r10 = parse_board(r10_path)
 
     r9_components = r9["components"]
     r10_components = r10["components"]
@@ -147,12 +161,12 @@ def main() -> None:
     r10_named_nets = set(r10_net_endpoints) - {"<NO_NET>"}
     result = {
         "schema": "R10-ELECTRICAL-TOPOLOGY-EQUIVALENCE-001",
-        "revision": "R10.3.66",
-        "date": "2026-11-28",
-        "method": "Deterministic comparison of R9 and R10.3.66 Altium ASCII PcbDoc component identities, footprints, pad numbers, assigned net names and complete net endpoint sets.",
+        "revision": args.revision,
+        "date": args.date,
+        "method": f"Deterministic comparison of R9 and {args.revision} Altium ASCII PcbDoc component identities, footprints, pad numbers, assigned net names and complete net endpoint sets.",
         "sources": {
             "r9_ascii_pcbdoc": {"path": str(R9.relative_to(REPO)).replace("\\", "/"), "sha256": digest(R9), "size_bytes": R9.stat().st_size},
-            "r10_ascii_pcbdoc": {"path": str(R10.relative_to(REPO)).replace("\\", "/"), "sha256": digest(R10), "size_bytes": R10.stat().st_size},
+            "r10_ascii_pcbdoc": {"path": str(r10_path.relative_to(REPO)).replace("\\", "/"), "sha256": digest(r10_path), "size_bytes": r10_path.stat().st_size},
         },
         "counts": {
             "r9_components": len(r9_components),
@@ -177,13 +191,13 @@ def main() -> None:
             "all_named_net_endpoint_sets_identical": len(net_diffs) == 0,
         },
         "result": "PASS" if not component_diffs and not pad_diffs and not net_diffs else "FAIL",
-        "interpretation": "PASS proves that R10.3.66 preserves the complete component-pad-net electrical topology of the R9 board baseline. It does not replace compilation of the 31-sheet schematic or physical EVT validation.",
+        "interpretation": f"PASS proves that {args.revision} preserves the complete component-pad-net electrical topology of the R9 board baseline. It does not replace compilation of the 31-sheet schematic or physical EVT validation.",
         "production_authority": "NOT_AUTHORIZED",
     }
-    write_csv(OUT / "R10_3_66_различия_компонентов.csv", sorted_rows(component_diffs), ["Designator", "R9_footprint", "R10_footprint", "R9_libref", "R10_libref"])
-    write_csv(OUT / "R10_3_66_различия_выводов_и_цепей.csv", sorted_rows(pad_diffs), ["Designator", "Pad", "R9_net", "R10_net"])
-    write_csv(OUT / "R10_3_66_различия_состава_цепей.csv", sorted_rows(net_diffs), ["Net", "R9_endpoint_count", "R10_endpoint_count", "Removed_endpoints", "Added_endpoints"])
-    (OUT / "R10_3_66_электрическая_эквивалентность_R9.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_csv(out_path / f"{args.stem}_различия_компонентов.csv", sorted_rows(component_diffs), ["Designator", "R9_footprint", "R10_footprint", "R9_libref", "R10_libref"])
+    write_csv(out_path / f"{args.stem}_различия_выводов_и_цепей.csv", sorted_rows(pad_diffs), ["Designator", "Pad", "R9_net", "R10_net"])
+    write_csv(out_path / f"{args.stem}_различия_состава_цепей.csv", sorted_rows(net_diffs), ["Net", "R9_endpoint_count", "R10_endpoint_count", "Removed_endpoints", "Added_endpoints"])
+    (out_path / f"{args.stem}_электрическая_эквивалентность_R9.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

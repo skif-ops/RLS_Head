@@ -1,0 +1,24 @@
+%TF.GenerationSoftware,Altium Limited,Altium Designer,26.11.1 (5)*%
+G04 Layer_Color=0*
+G04 Board_Origin=0|0*
+%FSLAX45Y45*%
+%MOMM*%
+%TF.SameCoordinates,43BAB287-2F7D-4A37-B812-697673AC0AB7*%
+%TF.FilePolarity,Positive*%
+%TF.FileFunction,Plated,4,10,Blind,Drill*%
+%TF.Part,Single*%
+G01*
+G75*
+%TA.AperFunction,ViaDrill,NotFilled*%
+%ADD384C,0.25000*%
+%ADD389C,0.20000*%
+D384*
+X6420000Y5782500D02*
+D03*
+X6495000Y5850000D02*
+D03*
+D389*
+X5240000Y6290000D02*
+D03*
+%TF.MD5,306a844742f35c84e8e608b6147205cb*%
+M02*

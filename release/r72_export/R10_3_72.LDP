@@ -1,0 +1,11 @@
+Layer Pairs Export File for PCB: C:\Users\skifn\.codex\.chatgpt-projects\g-p-6a9feb917c48819182ec25e1ef55310c\RLS_Head-git\R10_3_72.PcbDoc
+LayersSetName=Top_Bot_Plated_Thru_Holes|DrillFile=r10_3_72-roundholes-plated.txt|DrillLayers=gtl,g1,g2,g3,g4,g5,g6,g7,g8,gbl
+LayersSetName=Top_Bot_Plated_Slot_Holes|DrillFile=r10_3_72-slotholes-plated.txt|DrillLayers=gtl,g1,g2,g3,g4,g5,g6,g7,g8,gbl
+LayersSetName=Top_RF_GND_Blind_Vias|DrillFile=r10_3_72-roundholes-plated.tx1|DrillLayers=gtl,g1
+LayersSetName=Top_SIG_A0_Blind_Vias|DrillFile=r10_3_72-roundholes-plated.tx2|DrillLayers=gtl,g1,g2
+LayersSetName=Top_SIG_A1_Blind_Vias|DrillFile=r10_3_72-roundholes-plated.tx3|DrillLayers=gtl,g1,g2,g3
+LayersSetName=SIG_A0_PWR_B_Buried_Vias|DrillFile=r10_3_72-roundholes-plated.tx4|DrillLayers=g2,g3,g4,g5
+LayersSetName=SIG_A1_SIG_B1_Buried_Vias|DrillFile=r10_3_72-roundholes-plated.tx5|DrillLayers=g3,g4,g5,g6
+LayersSetName=SIG_A1_Bot_Blind_Vias|DrillFile=r10_3_72-roundholes-plated.tx6|DrillLayers=g3,g4,g5,g6,g7,g8,gbl
+LayersSetName=SIG_B1_Bot_Blind_Vias|DrillFile=r10_3_72-roundholes-plated.tx7|DrillLayers=g6,g7,g8,gbl
+LayersSetName=SIG_B0_Bot_Blind_Vias|DrillFile=r10_3_72-roundholes-plated.tx8|DrillLayers=g7,g8,gbl

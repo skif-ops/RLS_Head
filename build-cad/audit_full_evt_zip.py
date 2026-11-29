@@ -19,7 +19,12 @@ from docx_style_policy import NS, audit_docx  # noqa: E402
 
 
 FORBIDDEN_OBJECT_WORD = re.compile(
-    r"(?iu)(?<![а-яё])цел(?:ь|и|ью|ей|ям|ями|ях)(?![а-яё])"
+    r"(?iu)(?<![а-яё])(?:"
+    r"цел(?:ь|и|ью|ей|ям|ями|ях)|"
+    r"мног[оo]цел[а-яё]*|"
+    r"радиоцел[а-яё]*|"
+    r"целев[а-яё]*"
+    r")(?![а-яё])"
 )
 TEXT_SUFFIXES = {
     ".txt",
@@ -194,9 +199,9 @@ def main() -> None:
             "gerber_x2": sum(name.lower().endswith(".gbr") for name in names) >= 17,
             "drill": any("roundholes" in name.lower() and name.lower().endswith(".txt") for name in names),
             "pick_place_csv": any("pick place" in name.lower() and name.lower().endswith(".csv") for name in names),
-            "board_pdf": any("плата_r10_3_66_цветная.pdf" in name.lower() for name in names),
-            "bom_csv": any("bom_позиционный_r10_3_66.csv" in name.lower() for name in names),
-            "bom_xlsx": any("bom_закупка_и_стенд_r10_3_66.xlsx" in name.lower() for name in names),
+            "board_pdf": any("плата_r10_3_72_цветная.pdf" in name.lower() for name in names),
+            "bom_csv": any("bom_позиционный_r10_3_72.csv" in name.lower() for name in names),
+            "bom_xlsx": any("bom_закупка_и_стенд_r10_3_72.xlsx" in name.lower() for name in names),
             "stm32_target": all(any(name.lower().endswith(suffix) and "stm32" in name.lower() for name in names) for suffix in (".bin", ".hex", ".elf")),
             "awr_target": all(any(name.lower().endswith(suffix) for name in names) for suffix in (".appimage", ".xer5f", ".xe66")),
             "windows_exe": any(name.lower().endswith(".exe") for name in names),
