@@ -1,0 +1,46 @@
+{
+  "schema": "CARRIER-REVIEW-A-MANIFEST-001",
+  "board_id": "EVT-SYS-CARRIER",
+  "hardware_revision": "A",
+  "cad_tool": "KiCad",
+  "cad_version": "9.0.9",
+  "synthetic_fixture": true,
+  "evidence_level": "SOFTWARE_CI",
+  "artifacts": [
+    {
+      "id": "schematic",
+      "path": "tests/fixtures/carrier_review_a/EVT_SYS_CARRIER.kicad_sch",
+      "sha256": "91074b89e9308fb6cd158e9ca5b62e2490811fcaaa7484894513ed90def1f597"
+    },
+    {
+      "id": "erc_json",
+      "path": "tests/fixtures/carrier_review_a/erc.json",
+      "sha256": "059debfbcb48f87c30ec399f8847b09bcf365c6551ea8a0a946ce30f581ac204"
+    },
+    {
+      "id": "pinmap",
+      "path": "tests/fixtures/carrier_review_a/pinmap.csv",
+      "sha256": "a6d479c97745de974d63116e7d686e8e87412de3784eb708cf6838e4ca09566f"
+    },
+    {
+      "id": "bom",
+      "path": "tests/fixtures/carrier_review_a/bom.csv",
+      "sha256": "5a617af8a69de87d70a8f411182472bc832653661f498deb1f4e9075c2c75b7c"
+    }
+  ],
+  "erc_policy": {
+    "errors_allowed": 0,
+    "warnings_allowed": 0
+  },
+  "audits": {
+    "power": "PASS",
+    "clock": "PASS",
+    "reset_boot": "PASS",
+    "timing_capture": "PASS",
+    "imu": "PASS",
+    "host_uart": "PASS",
+    "external_gnss": "PASS",
+    "can_fd": "PASS",
+    "no_obsolete_interfaces": "PASS"
+  }
+}

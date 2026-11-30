@@ -1,0 +1,61 @@
+{
+  "schema": "R10-NATIVE-DRC-RECEIPT-001",
+  "revision": "R10.3.76",
+  "checked_at_local": "2026-11-30T10:31:37+03:00",
+  "verification": {
+    "application": "Altium Designer 26.11.1 Trial",
+    "source_kind": "native binary PcbDoc",
+    "polygons_repoured_before_drc": true,
+    "full_drc_run": true,
+    "elapsed": "00:00:02",
+    "warnings": 0,
+    "rule_violations": 0,
+    "waived_violations": 0,
+    "unrouted_net_violations": 0,
+    "short_circuit_violations": 0,
+    "modified_polygon_violations": 0,
+    "net_antennae_violations": 0
+  },
+  "source_files": {
+    "native_pcbdoc": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/RADAR_D79_POWER_24V_v0.9.3.76_R10_3_76_NATIVE_DRC_CLOSURE_NATIVE.PcbDoc",
+      "sha256": "0a7fb2f7efa03dd60cfb1fd433d3ecf072412a9a53579af5a0117f942d3d55c0"
+    },
+    "ascii_pcbdoc": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/RADAR_D79_POWER_24V_v0.9.3.76_R10_3_76_NATIVE_DRC_CLOSURE_ASCII.PcbDoc",
+      "sha256": "bb62218adef3196321cf3d1a99153075f79c994a1c9dde5dadd562e8169125e6"
+    }
+  },
+  "evidence": {
+    "native_drc_html": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_76/R10_3_76_нативный_DRC.html",
+      "sha256": "5a99dfea42ca9d1a8cd6d3104baf21d5ddb844a689fcca0830c10a7f739eb053"
+    },
+    "native_drc_json": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_76/R10_3_76_нативный_DRC.json",
+      "sha256": "a932ac75ef5f94814d83d3502beb2e698b2f6c6fe0e8464435ee351ccc65a15a"
+    },
+    "independent_copper_audit": {
+      "status": "PASS_STATIC_SCREEN",
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_76/R10_3_76_независимый_аудит_меди.json",
+      "sha256": "dced0d25d609ce3348cd97f52df893b98493c4476ee3daf9faf816c3b66d3085"
+    },
+    "controlled_eco_route": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_76/R10_3_76_контролируемый_ECO_трассировка.json",
+      "sha256": "ff5cea038130e473a7d5934d86e30c52f21618122324cda0692156dc4acefdc7"
+    }
+  },
+  "closed_without_physical_board": [
+    "The native PcbDoc passes the configured Altium DRC after a complete polygon repour.",
+    "All configured clearance, short circuit, unrouted net, width, hole, solder mask, silkscreen and net antennae checks report zero violations.",
+    "The independent copper audit confirms the controlled ECO scope, assigned nets, routed connectivity, 0.1016 mm static clearance screen and permitted track angles."
+  ],
+  "open_external_gates": [
+    "Written fabricator approval of stacked and via-in-pad microvia capability for the selected pressed stack.",
+    "Fabricator field-solver confirmation of copper thickness, dielectric thickness, etch compensation, roughness and impedance coupon.",
+    "Full-wave EM validation of the exact package launch, feeder, antenna, enclosure and radome on the approved factory stack.",
+    "Measured S-parameters, coupling, gain, efficiency, radiation pattern and angle calibration on assembled EVT hardware.",
+    "Thermal, assembly-tolerance and radome-detuning correlation during EVT."
+  ],
+  "production_authority": "NOT_AUTHORIZED"
+}

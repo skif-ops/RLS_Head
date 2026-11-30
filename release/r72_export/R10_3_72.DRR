@@ -1,0 +1,97 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: R10_3_72.PcbDoc   29.11.2026  17:53:02
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII Plated RoundHoles File : R10_3_72-RoundHoles-Plated.TXT
+ASCII Plated SlotHoles File : R10_3_72-SlotHoles-Plated.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T5      0.2mm (8mil)                                              Round             38        PTH        153.28mm (6.03inch)
+T6      0.22mm (9mil)                                             Round             3         PTH        36.60mm (1.44inch)
+T7      0.23mm (9mil)                                             Round             8         PTH        55.25mm (2.18inch)
+T8      0.25mm (10mil)                                            Round             402       PTH        1006.48mm (39.63inch)
+T9      0.28mm (11mil)                                            Round             2         PTH        10.43mm (0.41inch)
+T10     0.3mm (12mil)                                             Round             36        PTH        184.92mm (7.28inch)
+T11     0.6mm (24mil)                                             Slot              2         PTH        16.10mm (0.63inch)
+T12     0.85mm (33mil)                                            Round             2         PTH        5.00mm (0.20inch)
+T13     0.991mm (39mil)                                           Round             3         PTH        7.21mm (0.28inch)
+T14     1.02mm (40mil)                                            Round             8         PTH        61.25mm (2.41inch)
+T15     3mm (118mil)                                              Round             2         PTH        51.55mm (2.03inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              506
+Layer Pair : Top Layer to RF_GND
+ASCII Plated RoundHoles File : R10_3_72-RoundHoles-Plated.TX1
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.15mm (6mil)           +0mm (0mil)/-0.15mm (6mil)        Round             21        PTH        12.73mm (0.50inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              21
+Layer Pair : Top Layer to SIG_A0
+ASCII Plated RoundHoles File : R10_3_72-RoundHoles-Plated.TX2
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.15mm (6mil)           +0mm (0mil)/-0.15mm (6mil)        Round             595       PTH        391.70mm (15.42inch)
+T2      0.15mm (6mil)           +0mm (0mil)/-0.025mm (1mil)       Round             137       PTH        376.19mm (14.81inch)
+T3      0.15mm (6mil)                                             Round             3         PTH        2.50mm (0.10inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              735
+Layer Pair : Top Layer to SIG_A1
+ASCII Plated RoundHoles File : R10_3_72-RoundHoles-Plated.TX3
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T5      0.2mm (8mil)                                              Round             2         PTH        36.50mm (1.44inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              2
+Layer Pair : SIG_A0 to PWR_B
+ASCII Plated RoundHoles File : R10_3_72-RoundHoles-Plated.TX4
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T5      0.2mm (8mil)                                              Round             1         PTH        0.00mm (0.00inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              1
+Layer Pair : SIG_A1 to SIG_B1
+ASCII Plated RoundHoles File : R10_3_72-RoundHoles-Plated.TX5
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T5      0.2mm (8mil)                                              Round             2         PTH        1.43mm (0.06inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              2
+Layer Pair : SIG_A1 to Bottom Layer
+ASCII Plated RoundHoles File : R10_3_72-RoundHoles-Plated.TX6
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T5      0.2mm (8mil)                                              Round             1         PTH        0.00mm (0.00inch)
+T8      0.25mm (10mil)                                            Round             2         PTH        1.01mm (0.04inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              3
+Layer Pair : SIG_B1 to Bottom Layer
+ASCII Plated RoundHoles File : R10_3_72-RoundHoles-Plated.TX7
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T8      0.25mm (10mil)                                            Round             1         PTH        0.00mm (0.00inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              1
+Layer Pair : SIG_B0 to Bottom Layer
+ASCII Plated RoundHoles File : R10_3_72-RoundHoles-Plated.TX8
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T2      0.15mm (6mil)           +0mm (0mil)/-0.025mm (1mil)       Round             117       PTH        473.34mm (18.64inch)
+T4      0.2mm (8mil)            +0mm (0mil)/-0.025mm (1mil)       Round             8         PTH        121.60mm (4.79inch)
+T5      0.2mm (8mil)                                              Round             13        PTH        116.07mm (4.57inch)
+T8      0.25mm (10mil)                                            Round             1         PTH        0.00mm (0.00inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              139
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              1410
+
+Total Processing Time (hh:mm:ss) : 00:00:01

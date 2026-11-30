@@ -1,0 +1,368 @@
+{
+  "schema": "EVT-FULL-ARCHIVE-AUDIT-002",
+  "archive": "C:\\Users\\skifn\\.codex\\.chatgpt-projects\\g-p-6a9feb917c48819182ec25e1ef55310c\\RLS_Head-git\\release\\downloads\\EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28.zip",
+  "entries": 761,
+  "size_bytes": 57859930,
+  "single_root_names": [
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28"
+  ],
+  "max_path_characters": 176,
+  "duplicates": [],
+  "testzip_result": null,
+  "required": {
+    "single_root": true,
+    "native_pcbdoc": true,
+    "ascii_pcbdoc": true,
+    "altium_project": true,
+    "schematic_sources": true,
+    "gerber_x2": true,
+    "drill": true,
+    "pick_place_csv": true,
+    "board_pdf": true,
+    "bom_csv": true,
+    "bom_xlsx": true,
+    "stm32_target": true,
+    "awr_target": true,
+    "windows_exe": true,
+    "methods": true,
+    "digital_rebuild_evidence": true,
+    "electrical_equivalence_evidence": true
+  },
+  "docx_count": 27,
+  "docx_template_pass": true,
+  "docx_reports": {
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/01_Заявка_фабрике/Задание_фабрике_DFM_EVT_R10_3_66_RC2.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 41,
+      "table_paragraphs": 12,
+      "headings": 0,
+      "text_runs": 41,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/02_Плата_R10_Altium/07_Расчеты_СВЧ_и_стек/R10_расчет_импеданса.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 359,
+      "table_paragraphs": 306,
+      "headings": 18,
+      "text_runs": 355,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/04_Документация_и_подключение/Задание_на_ПО_AWR2944P_v1.0.0.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 64,
+      "table_paragraphs": 39,
+      "headings": 8,
+      "text_runs": 91,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/04_Документация_и_подключение/Инструкция_монтажнику_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 11,
+      "table_paragraphs": 0,
+      "headings": 4,
+      "text_runs": 12,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/04_Документация_и_подключение/Оформление_и_версии_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 11,
+      "table_paragraphs": 0,
+      "headings": 4,
+      "text_runs": 12,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/04_Документация_и_подключение/Принципы_работы_и_алгоритмы_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 22,
+      "table_paragraphs": 0,
+      "headings": 7,
+      "text_runs": 22,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/04_Документация_и_подключение/Протокол_TargetState_V1_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 170,
+      "table_paragraphs": 156,
+      "headings": 5,
+      "text_runs": 171,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/04_Документация_и_подключение/Руководство_по_сборке_прошивке_и_стендовой_проверке_AWR294_d523a4fd.docx": {
+      "status": "PASS",
+      "styles": 165,
+      "paragraphs": 170,
+      "table_paragraphs": 114,
+      "headings": 15,
+      "text_runs": 169,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/04_Документация_и_подключение/Руководство_пользователя_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 12,
+      "table_paragraphs": 0,
+      "headings": 4,
+      "text_runs": 13,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/04_Документация_и_подключение/Сборка_прошивка_и_развертывание_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 19,
+      "table_paragraphs": 0,
+      "headings": 7,
+      "text_runs": 20,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/04_Документация_и_подключение/Соединения_и_кабели_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 89,
+      "table_paragraphs": 72,
+      "headings": 9,
+      "text_runs": 90,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/04_Документация_и_подключение/Технический_проект_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 31,
+      "table_paragraphs": 0,
+      "headings": 8,
+      "text_runs": 27,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/04_Документация_и_подключение/Техническое_задание_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 36,
+      "table_paragraphs": 27,
+      "headings": 3,
+      "text_runs": 37,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/04_Документация_и_подключение/Шаблон_текстового_документа_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 14,
+      "table_paragraphs": 6,
+      "headings": 3,
+      "text_runs": 15,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/06_Прошивка_AWR2944P/release/EVT_OBSERVER_R1_2026-11-08/Документы/Контракт_CAN_FD_AWR2944P_STM32_v1.1.0_EVT_R1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 292,
+      "table_paragraphs": 259,
+      "headings": 14,
+      "text_runs": 293,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/06_Прошивка_AWR2944P/release/EVT_OBSERVER_R1_2026-11-08/Документы/Руководство_по_сборке_прошивке_и_стендовой_проверке_AWR294_adf6bd26.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 212,
+      "table_paragraphs": 156,
+      "headings": 17,
+      "text_runs": 213,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/06_Прошивка_AWR2944P/release/EVT_OBSERVER_R2_2026-11-09/Документы/Контракт_CAN_FD_AWR2944P_STM32_v1.1.0_EVT_R1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 292,
+      "table_paragraphs": 259,
+      "headings": 14,
+      "text_runs": 293,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/06_Прошивка_AWR2944P/release/EVT_OBSERVER_R2_2026-11-09/Документы/Методика_настройки_проверки_и_калибровки_AWR2944P_v0.2.0_EVT_R2.docx": {
+      "status": "PASS",
+      "styles": 165,
+      "paragraphs": 243,
+      "table_paragraphs": 148,
+      "headings": 25,
+      "text_runs": 242,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/06_Прошивка_AWR2944P/release/EVT_OBSERVER_R2_2026-11-09/Документы/Руководство_по_сборке_прошивке_и_стендовой_проверке_AWR294_d523a4fd.docx": {
+      "status": "PASS",
+      "styles": 165,
+      "paragraphs": 170,
+      "table_paragraphs": 114,
+      "headings": 15,
+      "text_runs": 169,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/07_Программы_Windows/01_Визуализатор_Windows/03_Инструкции/Подключение_USB_UART_и_работа_с_визуализатором_v1.1.0.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 172,
+      "table_paragraphs": 146,
+      "headings": 11,
+      "text_runs": 169,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/07_Программы_Windows/02_Цифровой_двойник_Windows/03_Инструкции/Развертывание_и_использование_цифрового_двойника_v1.0.0.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 242,
+      "table_paragraphs": 218,
+      "headings": 15,
+      "text_runs": 242,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/07_Программы_Windows/03_TARGET_STATE_телеметрия/01_Спецификация/Интерфейс_TARGET_STATE_v1.0.0.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 273,
+      "table_paragraphs": 244,
+      "headings": 11,
+      "text_runs": 267,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/08_Методики_настройки_проверки_калибровки/Методики_настройки_проверки_и_калиб_1589bcb0/Методика_настройки_проверки_и_кали_3432c4c0.docx": {
+      "status": "PASS",
+      "styles": 165,
+      "paragraphs": 243,
+      "table_paragraphs": 148,
+      "headings": 25,
+      "text_runs": 242,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/08_Методики_настройки_проверки_калибровки/Первое_включение_и_стендовая_проверка_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 83,
+      "table_paragraphs": 24,
+      "headings": 16,
+      "text_runs": 79,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/08_Методики_настройки_проверки_калибровки/Программа_и_методики_EVT_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 54,
+      "table_paragraphs": 42,
+      "headings": 4,
+      "text_runs": 55,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/08_Методики_настройки_проверки_калибровки/Программа_и_методики_EVT_v2.0.0_RC2.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 62,
+      "table_paragraphs": 45,
+      "headings": 6,
+      "text_runs": 63,
+      "forbidden_dashes": 0,
+      "failures": []
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/08_Методики_настройки_проверки_калибровки/Форма_отчета_EVT_v2.0.0_RC1.docx": {
+      "status": "PASS",
+      "styles": 164,
+      "paragraphs": 85,
+      "table_paragraphs": 76,
+      "headings": 4,
+      "text_runs": 64,
+      "forbidden_dashes": 0,
+      "failures": []
+    }
+  },
+  "forbidden_object_word_hits": [],
+  "unauthorized_authority_hits": [],
+  "checksum_reports": {
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/00_Опись_и_статус/SHA256SUMS.txt": {
+      "base": "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28",
+      "checked": 758,
+      "missing": [],
+      "mismatches": [],
+      "status": "PASS"
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/05_Прошивка_STM32H753/release/EVT_R1_2026-10-30/SHA256SUMS.txt": {
+      "base": "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/05_Прошивка_STM32H753/release/EVT_R1_2026-10-30",
+      "checked": 7,
+      "missing": [],
+      "mismatches": [],
+      "status": "PASS"
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/05_Прошивка_STM32H753/release/EVT_R2_2026-11-08/SHA256SUMS.txt": {
+      "base": "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/05_Прошивка_STM32H753/release/EVT_R2_2026-11-08",
+      "checked": 9,
+      "missing": [],
+      "mismatches": [],
+      "status": "PASS"
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/06_Прошивка_AWR2944P/release/EVT_OBSERVER_R1_2026-11-08/SHA256SUMS.txt": {
+      "base": "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/06_Прошивка_AWR2944P/release/EVT_OBSERVER_R1_2026-11-08",
+      "checked": 13,
+      "missing": [],
+      "mismatches": [],
+      "status": "PASS"
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/06_Прошивка_AWR2944P/release/EVT_OBSERVER_R2_2026-11-09/SHA256SUMS.txt": {
+      "base": "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/06_Прошивка_AWR2944P/release/EVT_OBSERVER_R2_2026-11-09",
+      "checked": 39,
+      "missing": [],
+      "mismatches": [],
+      "status": "PASS"
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/07_Программы_Windows/01_Визуализатор_Windows/05_Контрольные_суммы/SHA256SUMS.txt": {
+      "base": "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/07_Программы_Windows/01_Визуализатор_Windows",
+      "checked": 18,
+      "missing": [],
+      "mismatches": [],
+      "status": "PASS"
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/07_Программы_Windows/02_Цифровой_двойник_Windows/05_Контрольные_суммы/SHA256SUMS.txt": {
+      "base": "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/07_Программы_Windows/02_Цифровой_двойник_Windows",
+      "checked": 29,
+      "missing": [],
+      "mismatches": [],
+      "status": "PASS"
+    },
+    "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/07_Программы_Windows/03_TARGET_STATE_телеметрия/05_Контрольные_суммы/SHA256SUMS.txt": {
+      "base": "EVT_GSN_R10_24V_v2.3.1_RC2_2026-11-28/07_Программы_Windows/03_TARGET_STATE_телеметрия",
+      "checked": 25,
+      "missing": [],
+      "mismatches": [],
+      "status": "PASS"
+    }
+  },
+  "checksum_files_pass": true,
+  "failures": [],
+  "status": "PASS"
+}

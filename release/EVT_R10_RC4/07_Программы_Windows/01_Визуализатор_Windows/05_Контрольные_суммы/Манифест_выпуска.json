@@ -1,0 +1,97 @@
+{
+  "schema": "EVT-SOFTWARE-PACKAGE-MANIFEST-REFRESH-001",
+  "package": "01_Визуализатор_Windows",
+  "prepared_local": "2026-11-29T13:44:16+03:00",
+  "files": [
+    {
+      "path": "01_Программа_Windows/EVT_GSN_Visualizer.exe",
+      "size_bytes": 13412166,
+      "sha256": "881D7AC708B2A7721B8A6E9B3D55335F4514F2A9995007E33E01D7D71542C6D3"
+    },
+    {
+      "path": "02_Исходный_код/tests/python/test_evt_visualizer.py",
+      "size_bytes": 2482,
+      "sha256": "D1E25038BA5628B3D4BC5FECF6523F23272F6AB70B6A2E5ED547F76DCEFD004D"
+    },
+    {
+      "path": "02_Исходный_код/tests/python/test_protocol.py",
+      "size_bytes": 1816,
+      "sha256": "317A07E43E3DD891421E6B42E100BA9F1EBB0DC24262A95C7E458329976A9696"
+    },
+    {
+      "path": "02_Исходный_код/tools/evt_visualizer/__init__.py",
+      "size_bytes": 88,
+      "sha256": "63DC060F4058A2F6F744C464A9CF25CBF0944FF4995CFDA14EA1C4F0C2169E8A"
+    },
+    {
+      "path": "02_Исходный_код/tools/evt_visualizer/__main__.py",
+      "size_bytes": 82,
+      "sha256": "9899BA317911D823FD2BABF136890F28C44FCC1B427B11672F9C6EDB6C56AC93"
+    },
+    {
+      "path": "02_Исходный_код/tools/evt_visualizer/app.py",
+      "size_bytes": 25783,
+      "sha256": "5521274CFFB6FFBCE63C52843BDF374C7DC4CDF999F58ED906CC26A157DDD0DF"
+    },
+    {
+      "path": "02_Исходный_код/tools/evt_visualizer/build_windows.ps1",
+      "size_bytes": 834,
+      "sha256": "E03F93F1B65E768DD27CBCA6B270381B0E2EC78F5CE01EF589BB0A6EB6C9288E"
+    },
+    {
+      "path": "02_Исходный_код/tools/evt_visualizer/demo.py",
+      "size_bytes": 6465,
+      "sha256": "269E3BFD4ADC84FDDAB4FE1B49ABC9D15BEE66A7D561F4BC1699043DC497C2D5"
+    },
+    {
+      "path": "02_Исходный_код/tools/evt_visualizer/README.md",
+      "size_bytes": 5323,
+      "sha256": "A877964AE988A013CBD67F6368C1B0B077138B90113313FA9B54B8683A1AA007"
+    },
+    {
+      "path": "02_Исходный_код/tools/evt_visualizer/requirements.txt",
+      "size_bytes": 14,
+      "sha256": "0B81718D1CBE8A7696E45A9388C9205272B5E345CD79D0CF1CCFB7A9FD1925E9"
+    },
+    {
+      "path": "02_Исходный_код/tools/evt_visualizer/stream.py",
+      "size_bytes": 1724,
+      "sha256": "12135A725C129BD986753ED104A16643F82ECA38C965E85C0BDD75C3CDADFA54"
+    },
+    {
+      "path": "02_Исходный_код/tools/hil_host/__init__.py",
+      "size_bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "02_Исходный_код/tools/hil_host/protocol.py",
+      "size_bytes": 3007,
+      "sha256": "DD5417C7CFC2421B43E0D4C725315ED134405DB1AFA86C308CE72C686E5E7FB5"
+    },
+    {
+      "path": "02_Исходный_код/tools/hil_host/targetstate.py",
+      "size_bytes": 3921,
+      "sha256": "560A64D9B21C5D01E8C10935B83F999E598EB4A493B75E6C8245BBBDB6913583"
+    },
+    {
+      "path": "03_Инструкции/Подключение_USB_UART_и_работа_с_визуализатором_v1.1.0.docx",
+      "size_bytes": 45000,
+      "sha256": "36353F73E191DD295BB6D93D3BEB0C799C62F0D9AD1FA9EF17828DC655C3970F"
+    },
+    {
+      "path": "03_Инструкции/Подключение_USB_UART_и_работа_с_визуализатором_v1.1.0.pdf",
+      "size_bytes": 233249,
+      "sha256": "FC04C031C2ABE17E4FC115FAC1DC8C756D8297ADA0EF05761CF776B6778EC18D"
+    },
+    {
+      "path": "03_Инструкции/Схема_подключения_J6_USB_UART.svg",
+      "size_bytes": 2538,
+      "sha256": "13B719A9847BE7B3868AD8DD19681EEB60150EDAF2A3CB9143D9481F2A48C987"
+    },
+    {
+      "path": "04_Примеры_данных/Одна_объект_130_190_кмч_TargetState_V1.bin",
+      "size_bytes": 50000,
+      "sha256": "59B755BB5F1520769B0E707ACFD38E788795407E138A3EFB7E17F31D39A976A0"
+    }
+  ]
+}

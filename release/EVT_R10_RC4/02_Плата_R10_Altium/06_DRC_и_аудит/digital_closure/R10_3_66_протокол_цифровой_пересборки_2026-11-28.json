@@ -1,0 +1,174 @@
+{
+  "schema": "R10-DIGITAL-REBUILD-EVIDENCE-001",
+  "revision": "R10.3.66",
+  "date": "2026-11-28",
+  "scope": "Проверки и воспроизводимые сборки, не требующие физической платы",
+  "result": "PASS_DIGITAL_REBUILD",
+  "gates": {
+    "c_host_tests": true,
+    "windows_python_tests": true,
+    "stm32_bin_reproducible": true,
+    "stm32_hex_reproducible": true,
+    "awr2944p_appimage_reproducible": true,
+    "operational_profile_300m_calculated_gate": true,
+    "operational_profile_velocity_unwrap_calculated_gate": true
+  },
+  "c_host_tests": {
+    "evidence": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_66/digital_closure/C_тесты_2026-11-28.xml",
+      "size_bytes": 5615,
+      "sha256": "C28F0E2913DF6EDE9ECCF0ADFDA67F89B2EC8C734BD0D86BC87269CE39734DA1"
+    },
+    "total": 22,
+    "failures": 0,
+    "skipped": 0
+  },
+  "windows_python_tests": {
+    "evidence": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_66/digital_closure/Windows_ПО_тесты_2026-11-28.json",
+      "size_bytes": 3110,
+      "sha256": "0E069625A86DCD939A89F1BECCF4DA8971273C68D26ACE5BE72668D9FD2A7698"
+    },
+    "counts": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0
+    }
+  },
+  "stm32h753": {
+    "toolchain": "xPack GNU Arm Embedded GCC 14.2.1-1.1",
+    "pairs": {
+      "bin": {
+        "built": {
+          "path": ".work/r10_3_66_digital_closure/stm32_firmware_xpack/EVT_SYS_CARRIER_STM32H753_R2.bin",
+          "size_bytes": 53000,
+          "sha256": "9E857872469F4A2AEC982753BFBD6F94BF253EF48985FB8C1B6854F872453EF5"
+        },
+        "released": {
+          "path": "firmware/stm32h753/release/EVT_R2_2026-11-08/EVT_SYS_CARRIER_STM32H753_R2.bin",
+          "size_bytes": 53000,
+          "sha256": "9E857872469F4A2AEC982753BFBD6F94BF253EF48985FB8C1B6854F872453EF5"
+        },
+        "size_match": true,
+        "sha256_match": true
+      },
+      "hex": {
+        "built": {
+          "path": ".work/r10_3_66_digital_closure/stm32_firmware_xpack/EVT_SYS_CARRIER_STM32H753_R2.hex",
+          "size_bytes": 149133,
+          "sha256": "DF929D44325ADCD64A1D52A392DE6739BDF966323C6DA2F9DC604838A05D301C"
+        },
+        "released": {
+          "path": "firmware/stm32h753/release/EVT_R2_2026-11-08/EVT_SYS_CARRIER_STM32H753_R2.hex",
+          "size_bytes": 149133,
+          "sha256": "DF929D44325ADCD64A1D52A392DE6739BDF966323C6DA2F9DC604838A05D301C"
+        },
+        "size_match": true,
+        "sha256_match": true
+      },
+      "elf": {
+        "built": {
+          "path": ".work/r10_3_66_digital_closure/stm32_firmware_xpack/EVT_SYS_CARRIER_STM32H753_R2.elf",
+          "size_bytes": 1868892,
+          "sha256": "D03FB23D64673E92A576B4313CAAB39B03CB0C1ACDF2045CA2B45C362AFBB7C2"
+        },
+        "released": {
+          "path": "firmware/stm32h753/release/EVT_R2_2026-11-08/EVT_SYS_CARRIER_STM32H753_R2.elf",
+          "size_bytes": 1868848,
+          "sha256": "9BA223F97B607C9760B11B09CB3A955EB79401AB72C64F127E2453A8A164B45B"
+        },
+        "size_match": false,
+        "sha256_match": false
+      },
+      "map": {
+        "built": {
+          "path": ".work/r10_3_66_digital_closure/stm32_firmware_xpack/EVT_SYS_CARRIER_STM32H753_R2.map",
+          "size_bytes": 259940,
+          "sha256": "967834363F1B49F64B27148B5A3F5DCC3FE9A10CA6B2B94BEBE40190309B21A1"
+        },
+        "released": {
+          "path": "firmware/stm32h753/release/EVT_R2_2026-11-08/EVT_SYS_CARRIER_STM32H753_R2.map",
+          "size_bytes": 260280,
+          "sha256": "DFF3BD40A35D0B5B5F79021E70AF6412685332A3339701496C7C45FB10C87A71"
+        },
+        "size_match": false,
+        "sha256_match": false
+      }
+    },
+    "note": "BIN и HEX совпадают с выпуском побайтно. ELF и MAP имеют одинаковое назначение и близкий размер, но не используются как критерий воспроизводимости из-за метаданных сборки."
+  },
+  "awr2944p": {
+    "sdk": "MMWAVE-MCUPLUS-SDK 04.07.02.01",
+    "pairs": {
+      "appimage": {
+        "built": {
+          "path": ".work/awr2944p_observer_target/mmw_tdm/awr2x44P_mmw_demoTDM.appimage",
+          "size_bytes": 414012,
+          "sha256": "D1B0957916BA13792E91EECC21202113E36D457B2658EAF81BEDD0BB828B2FC0"
+        },
+        "released": {
+          "path": "firmware/awr2944p_observer/release/EVT_OBSERVER_R2_2026-11-09/Таргет/AWR2944P_OBSERVER_EVT_R2.appimage",
+          "size_bytes": 414012,
+          "sha256": "D1B0957916BA13792E91EECC21202113E36D457B2658EAF81BEDD0BB828B2FC0"
+        },
+        "size_match": true,
+        "sha256_match": true
+      },
+      "mss_xer5f": {
+        "built": {
+          "path": ".work/awr2944p_observer_target/mmw_tdm/awr2x44P_mmw_demo_mssTDM.xer5f",
+          "size_bytes": 1502148,
+          "sha256": "847F565E36ABAE8028F9DA909EDEE18C873D1D10912A514DDBC96DD352A0229F"
+        },
+        "released": {
+          "path": "firmware/awr2944p_observer/release/EVT_OBSERVER_R2_2026-11-09/Таргет/AWR2944P_OBSERVER_EVT_R2_MSS.xer5f",
+          "size_bytes": 1502148,
+          "sha256": "59739B5E5366EBA7F6F467E86909D9857204F87EAFB036E528E278C3528E266E"
+        },
+        "size_match": true,
+        "sha256_match": false
+      },
+      "dss_xe66": {
+        "built": {
+          "path": ".work/awr2944p_observer_target/mmw_tdm/awr2x44P_mmw_demo_dssTDM.xe66",
+          "size_bytes": 1822924,
+          "sha256": "41C6418CAD8DE0947BDE45451F4B73200D3E3E310A4D98A1AE0727EB406D13CB"
+        },
+        "released": {
+          "path": "firmware/awr2944p_observer/release/EVT_OBSERVER_R2_2026-11-09/Таргет/AWR2944P_OBSERVER_EVT_R2_DSS.xe66",
+          "size_bytes": 1822924,
+          "sha256": "4940A116FBFE52FF32FF75993A48CE1909456D2DE1AAE37774A14303EA1310CE"
+        },
+        "size_match": true,
+        "sha256_match": false
+      }
+    },
+    "note": "Неподписанный appimage совпадает с выпуском побайтно. Дополнительный образ high-security не сформирован, потому что OpenSSL отсутствует; это не изменяет неподписанный отладочный образ."
+  },
+  "operational_profile": {
+    "evidence": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/05_DRC_и_аудит/R10_3_66/digital_closure/AWR2944P_аудит_профилей_2026-11-28.json",
+      "size_bytes": 4535,
+      "sha256": "E15A120F87324F2E29989356A14F9A3AE2895ABF48ED758EE88F03F7AEDF0384"
+    },
+    "name": "EVT_R9_TRIPRF_TRACKING_CANDIDATE.cfg",
+    "range_resolution_m": 0.93685143125,
+    "calculated_range_gate": "PASS",
+    "calculated_velocity_unwrap_gate": "PASS",
+    "velocity_sweep_failures": 0,
+    "hardware_validation": "NOT_RUN"
+  },
+  "calibration_profile": {
+    "name": "EVT_R9_RANGE_PHASE_CALIBRATION.cfg",
+    "status": "CALIBRATION_ONLY_NOT_AN_OPERATIONAL_300M_PROFILE"
+  },
+  "remaining_physical_or_external_gates": [
+    "Нативная компиляция и ECO-сверка проекта R10.3.66 в Altium",
+    "Полноволновая электромагнитная проверка антенно-фидерного узла",
+    "Подтверждение фабрикой точного стека и импедансный купон",
+    "Проверка временных параметров QSPI по IBIS или измерением",
+    "Стендовые испытания и калибровка на физическом образце"
+  ],
+  "manufacturing_readiness": "NOT_RELEASED",
+  "production_authority": "NOT_AUTHORIZED"
+}

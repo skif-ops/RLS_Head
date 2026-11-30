@@ -1,0 +1,28 @@
+Output: Gerber X2 Files
+Type  : GerberX2
+From  : Variant [[No Variations]] of Project [Free Documents]
+   Generated File[R76_Copper_Signal_Top.gbr]
+   Generated File[R76_Copper_Signal_1.gbr]
+   Generated File[R76_Copper_Signal_2.gbr]
+   Generated File[R76_Copper_Signal_3.gbr]
+   Generated File[R76_Copper_Signal_4.gbr]
+   Generated File[R76_Copper_Signal_5.gbr]
+   Generated File[R76_Copper_Signal_6.gbr]
+   Generated File[R76_Copper_Signal_7.gbr]
+   Generated File[R76_Copper_Signal_8.gbr]
+   Generated File[R76_Copper_Signal_Bot.gbr]
+   Generated File[R76_Legend_Top.gbr]
+   Generated File[R76_Legend_Bot.gbr]
+   Generated File[R76_Soldermask_Top.gbr]
+   Generated File[R76_Soldermask_Bot.gbr]
+   Generated File[R76_Paste_Top.gbr]
+   Generated File[R76_Paste_Bot.gbr]
+   Generated File[R76_Profile.gbr]
+   Generated File[R76.EXTREP]
+   Generated File[R76.REP]
+
+
+Files Generated   : 19
+Documents Printed : 0
+
+Finished Output Generation At 10:46:37 On 30.11.2026

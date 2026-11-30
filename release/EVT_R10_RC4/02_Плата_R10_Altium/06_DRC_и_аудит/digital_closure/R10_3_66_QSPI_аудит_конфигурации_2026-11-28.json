@@ -1,0 +1,84 @@
+{
+  "schema": "R10-QSPI-CONFIGURATION-AUDIT-001",
+  "revision": "R10.3.66",
+  "audit_date": "2026-11-28",
+  "production_authority": "NOT_AUTHORIZED",
+  "manufacturing_readiness": "NOT_RELEASED",
+  "scope": "Digital evidence available without the physical EVT board",
+  "result": "GEOMETRY_PASS_TIMING_AND_LIFECYCLE_OPEN",
+  "controller": {
+    "part": "AWR2944P",
+    "qspi_mode": "QSPI_FF_POL0_PHA0",
+    "capture_edge": "falling edge according to the TI timing requirements",
+    "minimum_cycle_time_ns": 12.5,
+    "minimum_input_setup_ns": 5.0,
+    "minimum_input_hold_ns": 1.0,
+    "source": "https://www.ti.com/lit/ds/symlink/awr2944p.pdf"
+  },
+  "generated_sdk_configuration": {
+    "sdk": "MMWAVE-MCUPLUS-SDK 04.07.02.01",
+    "flash_profile": "GD25B64C",
+    "input_clock_hz": 80000000,
+    "baud_rate_divider": 0,
+    "effective_clock_hz": 80000000,
+    "clock_period_ns": 12.5,
+    "rx_lines": "QUAD",
+    "data_rate": "SDR",
+    "data_delay": "QSPI_DATA_DELAY_0",
+    "read_command_hex": "0x6B",
+    "read_dummy_clocks": 8,
+    "evidence": [
+      {
+        "file": "ti_power_clock_config.c",
+        "sha256": "29790960DF1B233F8CBF99195CB0BA45BA9EBE35C13E6B2071A45A05EE993BD8",
+        "observation": "MSS QSPI peripheral clock is generated at 80000000 Hz"
+      },
+      {
+        "file": "ti_drivers_config.c",
+        "sha256": "07B6AE3232B36AC0CD01DDEE405B207BD03CF7EBE985E8EC935000D392B0369E",
+        "observation": "Quad receive, mode 0, data delay 0, baud divider 0"
+      },
+      {
+        "file": "ti_board_open_close.c",
+        "sha256": "C6918325AEC219E97783C96C2AEF96C7B030B2FCCE99370D89818597722EFE45",
+        "observation": "GD25B64C profile, 1S-1S-4S SDR read command 0x6B and 8 dummy clocks"
+      }
+    ]
+  },
+  "flash": {
+    "schematic_ordering_code": "GD25B64CWAG",
+    "published_automotive_family": "GD25B64C",
+    "published_maximum_frequency_mhz": 80,
+    "published_status": "NR",
+    "voltage_v": "2.7 to 3.6",
+    "source": "https://www.gigadevice.com/product/flash/automotive-flash-memory/nor-flash-auto/gd25b64c-auto",
+    "datasheet_access": "Controlled automotive timing datasheet is not publicly downloadable from the product page; the manufacturer requests direct contact"
+  },
+  "pcb_geometry": {
+    "source_evidence": "R10_3_66_QSPI_временной_экран.json",
+    "sclk_path_mm": 20.54281,
+    "worst_data_signal": "D1",
+    "worst_data_path_mm": 44.41472,
+    "conservative_relative_delay_ps": 187.103,
+    "relative_delay_percent_of_clock_period": 1.4968,
+    "screen_result": "PASS_GEOMETRIC_SCREEN"
+  },
+  "engineering_assessment": {
+    "frequency_headroom_percent": 0.0,
+    "timing_margin_status": "NOT_PROVEN",
+    "lifecycle_status": "OPEN_NR_COMPONENT",
+    "reasoning": [
+      "The configured 80 MHz clock equals the published automotive-family maximum and therefore has no frequency headroom.",
+      "The board-length screen contributes less than two percent of one clock period in the conservative relative-delay model.",
+      "The board-length result alone does not prove setup or hold margin because flash output delay, package delay, clock return behavior, duty-cycle distortion, process, voltage, temperature, load and signal integrity are not included.",
+      "The exact GD25B64CWAG temperature-grade timing table and controlled ordering status are required before release.",
+      "The published NR status creates a procurement and lifecycle risk that must be resolved by approved stock or a controlled substitute."
+    ]
+  },
+  "required_closure_actions": [
+    "Obtain the controlled GD25B64CWAG datasheet and written availability confirmation from GigaDevice or an authorized distributor.",
+    "Run an IBIS or vendor timing simulation with the final factory stack and package models, or measure QSPI at voltage and temperature corners on EVT.",
+    "If margin is insufficient, release a controlled change that reduces QSPI clock or qualifies a currently supported pin-compatible flash; rebuild and retest the AWR2944P image after the change.",
+    "Keep production authority NOT_AUTHORIZED until the timing and lifecycle gates are closed."
+  ]
+}

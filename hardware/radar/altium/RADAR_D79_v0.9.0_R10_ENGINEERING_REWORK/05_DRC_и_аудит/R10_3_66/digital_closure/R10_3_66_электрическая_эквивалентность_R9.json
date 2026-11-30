@@ -1,0 +1,43 @@
+{
+  "schema": "R10-ELECTRICAL-TOPOLOGY-EQUIVALENCE-001",
+  "revision": "R10.3.66",
+  "date": "2026-11-28",
+  "method": "Deterministic comparison of R9 and R10.3.66 Altium ASCII PcbDoc component identities, footprints, pad numbers, assigned net names and complete net endpoint sets.",
+  "sources": {
+    "r9_ascii_pcbdoc": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.8.0_R9/01_Исходник_Altium/RADAR_D79_POWER_24V_v0.8.0_R9_ASCII.PcbDoc",
+      "sha256": "338F80463936E970346CFEC232AE6C6EE9E60CCE601608807E9B974A24A353CB",
+      "size_bytes": 7201963
+    },
+    "r10_ascii_pcbdoc": {
+      "path": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/RADAR_D79_POWER_24V_v0.9.3.66_R10_3_66_RO3003G2_DK_CONTRACT_ASCII.PcbDoc",
+      "sha256": "C98B2B2A303F8187AF33CE1CFFC0CA1BE2AB936D97B62DE2C0143384B9B6306E",
+      "size_bytes": 10859608
+    }
+  },
+  "counts": {
+    "r9_components": 304,
+    "r10_components": 304,
+    "r9_pad_records": 1408,
+    "r10_pad_records": 1408,
+    "r9_component_pad_keys": 1367,
+    "r10_component_pad_keys": 1367,
+    "r9_named_nets": 269,
+    "r10_named_nets": 269
+  },
+  "differences": {
+    "component_identity_or_footprint": 0,
+    "component_pad_net": 0,
+    "net_endpoint_set": 0,
+    "nets_removed": [],
+    "nets_added": []
+  },
+  "checks": {
+    "component_designators_and_footprints_identical": true,
+    "all_component_pad_net_assignments_identical": true,
+    "all_named_net_endpoint_sets_identical": true
+  },
+  "result": "PASS",
+  "interpretation": "PASS proves that R10.3.66 preserves the complete component-pad-net electrical topology of the R9 board baseline. It does not replace compilation of the 31-sheet schematic or physical EVT validation.",
+  "production_authority": "NOT_AUTHORIZED"
+}

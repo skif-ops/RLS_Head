@@ -1,0 +1,32 @@
+{
+  "schema": "EVT-R10-PACKAGE-PREPARE-001",
+  "package": "EVT_GSN_R10_24V_v2.3.3_RC4_2026-11-29",
+  "revision": "R10.3.66",
+  "prepared_local": "2026-11-29T13:21:48+03:00",
+  "native_pcb_sha256": "F5BAE9C1C341C1A5F7FB29BA2409C10D86DB6250E5D146BA9082F9EDC8E82F70",
+  "ascii_pcb_sha256": "C98B2B2A303F8187AF33CE1CFFC0CA1BE2AB936D97B62DE2C0143384B9B6306E",
+  "native_drc": {
+    "warnings": 0,
+    "violations": 0,
+    "unrouted": 0,
+    "result": "PASS"
+  },
+  "native_schematic_compile": {
+    "errors": 0,
+    "warnings": 9,
+    "warnings_reviewed": 9,
+    "result": "PASS"
+  },
+  "native_eco_preview": {
+    "actions": 1492,
+    "result": "VALIDATED_NOT_EXECUTED"
+  },
+  "bom": {
+    "components": 304,
+    "summary_items": 128,
+    "reused_mpn": 290,
+    "new_or_changed": 3
+  },
+  "manufacturing_readiness": "NOT_RELEASED",
+  "production_authority": "NOT_AUTHORIZED"
+}

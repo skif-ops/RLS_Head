@@ -1,0 +1,29 @@
+{
+  "schema": "R10-ROUTING-CULTURE-GATE-001",
+  "revision": "R10.3.66",
+  "source": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/RADAR_D79_POWER_24V_v0.9.3.66_R10_3_66_RO3003G2_DK_CONTRACT_ASCII.PcbDoc",
+  "production_authority": "NOT_AUTHORIZED",
+  "criteria": {
+    "star_or_crossing": "effective degree >= 4",
+    "acute_branch": "minimum non-collinear angle < 30 degrees",
+    "abrupt_width_change": "width ratio >= 1.8 at a shared vertex",
+    "off_angle": "track >= 1 mm and > 5 degrees from 0/45/90 geometry",
+    "dangling_end": "single-degree track end not landing on a same-net pad or via"
+  },
+  "counts": {
+    "tracks": 8240,
+    "junctions_total_review": 534,
+    "junctions_hard_rework": 204,
+    "power_junctions_review": 157,
+    "dangling_or_stub_ends": 1652,
+    "long_off_angle_segments": 65,
+    "coincident_segment_groups": 0,
+    "actionable_junctions": 20,
+    "actionable_dangling_or_stub_ends": 0,
+    "actionable_long_off_angle_segments": 35,
+    "controlled_pair_geometry_reviews": 11,
+    "rf_geometry_reviews": 210
+  },
+  "raw_heuristic_gate": "FAIL",
+  "disposition_gate": "REWORK_REQUIRED"
+}

@@ -1,0 +1,306 @@
+{
+  "schema": "R10-RF-VIA-FENCE-REBUILD-001",
+  "revision": "R10_3_72",
+  "version": "v0.9.3.72",
+  "input": "C:\\Users\\skifn\\.codex\\.chatgpt-projects\\g-p-6a9feb917c48819182ec25e1ef55310c\\RLS_Head-git\\hardware\\radar\\altium\\RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK\\01_Исходник_Altium\\RADAR_D79_POWER_24V_v0.9.3.69_R10_3_69_RF_CORRIDOR_ASCII.PcbDoc",
+  "output": "C:\\Users\\skifn\\.codex\\.chatgpt-projects\\g-p-6a9feb917c48819182ec25e1ef55310c\\RLS_Head-git\\hardware\\radar\\altium\\RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK\\01_Исходник_Altium\\RADAR_D79_POWER_24V_v0.9.3.72_R10_3_72_RF_MICROVIA_FENCE_ASCII.PcbDoc",
+  "net": "TI_TX1",
+  "path_length_mm": 8.142511846265185,
+  "pitch_mm": 0.6,
+  "offset_mm": 0.62,
+  "maximum_offset_mm": 0.9,
+  "new_via_span": "TOP_TO_RF_GND_MID1",
+  "reusable_existing_via_span": "TOP_CROSSING_RF_GND",
+  "calculated_rf_edge_to_via_edge_gap_mm": 0.33842068000000003,
+  "required_rf_edge_to_via_edge_gap_mm": 0.254,
+  "required_hole_to_hole_clearance_mm": 0.2,
+  "top_copper_reference": "GND_COPLANAR_FEED_REFERENCE",
+  "new_via_count": 21,
+  "reused_station_count": 9,
+  "new_vias": [
+    {
+      "index": 1372,
+      "side": "left",
+      "station_mm": 1.2,
+      "x_mm": 50.084094780622586,
+      "y_mm": 46.30451721418196,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200025080743061,
+      "rf_edge_clearance_mm": 0.33842318807430616,
+      "hole_clearance_mm": 1.3061379730574723
+    },
+    {
+      "index": 1373,
+      "side": "left",
+      "station_mm": 1.7999999999999998,
+      "x_mm": 50.23938601762319,
+      "y_mm": 45.724961667481885,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200176596613806,
+      "rf_edge_clearance_mm": 0.3384383396613806,
+      "hole_clearance_mm": 0.4501400000000035
+    },
+    {
+      "index": 1374,
+      "side": "left",
+      "station_mm": 2.4,
+      "x_mm": 50.39993078942174,
+      "y_mm": 45.21559934567869,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200177545793768,
+      "rf_edge_clearance_mm": 0.33843843457937683,
+      "hole_clearance_mm": 0.384204227059433
+    },
+    {
+      "index": 1375,
+      "side": "left",
+      "station_mm": 3.0,
+      "x_mm": 50.61765358516357,
+      "y_mm": 44.741485476563014,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200163127026073,
+      "rf_edge_clearance_mm": 0.3384369927026073,
+      "hole_clearance_mm": 0.3718556089992685
+    },
+    {
+      "index": 1376,
+      "side": "left",
+      "station_mm": 3.6,
+      "x_mm": 50.893102504990814,
+      "y_mm": 44.298410908618905,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200149302730715,
+      "rf_edge_clearance_mm": 0.33843561027307156,
+      "hole_clearance_mm": 0.3718556123721548
+    },
+    {
+      "index": 1377,
+      "side": "left",
+      "station_mm": 4.2,
+      "x_mm": 51.22193032899986,
+      "y_mm": 43.893368383399064,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200136072911845,
+      "rf_edge_clearance_mm": 0.3384342872911845,
+      "hole_clearance_mm": 0.3718556170549141
+    },
+    {
+      "index": 1378,
+      "side": "left",
+      "station_mm": 4.8,
+      "x_mm": 51.598947394954635,
+      "y_mm": 43.53275040920647,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200123437573344,
+      "rf_edge_clearance_mm": 0.3384330237573344,
+      "hole_clearance_mm": 0.23742701510098937
+    },
+    {
+      "index": 1379,
+      "side": "left",
+      "station_mm": 5.3999999999999995,
+      "x_mm": 52.01820350308627,
+      "y_mm": 43.22224837258522,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200111396718557,
+      "rf_edge_clearance_mm": 0.33843181967185576,
+      "hole_clearance_mm": 0.37185563035012614
+    },
+    {
+      "index": 1380,
+      "side": "left",
+      "station_mm": 5.999999999999999,
+      "x_mm": 52.473081823924055,
+      "y_mm": 42.966762715121014,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200099950351255,
+      "rf_edge_clearance_mm": 0.3384306750351256,
+      "hole_clearance_mm": 0.37185563896256835
+    },
+    {
+      "index": 1381,
+      "side": "left",
+      "station_mm": 6.599999999999999,
+      "x_mm": 52.95640332707692,
+      "y_mm": 42.770325593167335,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200089098474596,
+      "rf_edge_clearance_mm": 0.33842958984745963,
+      "hole_clearance_mm": 0.3718556488848974
+    },
+    {
+      "index": 1382,
+      "side": "left",
+      "station_mm": 7.199999999999998,
+      "x_mm": 53.46054008284043,
+      "y_mm": 42.63603724110473,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200078841091634,
+      "rf_edge_clearance_mm": 0.33842856410916344,
+      "hole_clearance_mm": 0.3718556601171257
+    },
+    {
+      "index": 1383,
+      "side": "left",
+      "station_mm": 7.799999999999998,
+      "x_mm": 53.977535648470386,
+      "y_mm": 42.56601704246717,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200069178205428,
+      "rf_edge_clearance_mm": 0.3384275978205429,
+      "hole_clearance_mm": 0.3718556726592369
+    },
+    {
+      "index": 1384,
+      "side": "right",
+      "station_mm": 0.6,
+      "x_mm": 48.73105541377516,
+      "y_mm": 46.56313753774745,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.620001071196184,
+      "rf_edge_clearance_mm": 0.338421751196184,
+      "hole_clearance_mm": 1.0772198577846073
+    },
+    {
+      "index": 1385,
+      "side": "right",
+      "station_mm": 1.2,
+      "x_mm": 48.88634665077577,
+      "y_mm": 45.98358199104738,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200025080743001,
+      "rf_edge_clearance_mm": 0.33842318807430016,
+      "hole_clearance_mm": 0.4501399999999986
+    },
+    {
+      "index": 1386,
+      "side": "right",
+      "station_mm": 4.8,
+      "x_mm": 50.799819221967525,
+      "y_mm": 42.584597381927495,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200103867642366,
+      "rf_edge_clearance_mm": 0.3384310667642366,
+      "hole_clearance_mm": 0.6008257424110159
+    },
+    {
+      "index": 1387,
+      "side": "right",
+      "station_mm": 5.3999999999999995,
+      "x_mm": 51.34426044388617,
+      "y_mm": 42.18138298601691,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200089688361948,
+      "rf_edge_clearance_mm": 0.33842964883619486,
+      "hole_clearance_mm": 0.5276339801900891
+    },
+    {
+      "index": 1388,
+      "side": "right",
+      "station_mm": 5.999999999999999,
+      "x_mm": 51.93496026311377,
+      "y_mm": 41.84961223922661,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200076520897583,
+      "rf_edge_clearance_mm": 0.3384283320897583,
+      "hole_clearance_mm": 0.5276339888008703
+    },
+    {
+      "index": 1389,
+      "side": "right",
+      "station_mm": 6.599999999999999,
+      "x_mm": 52.56259607099249,
+      "y_mm": 41.594521253553275,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200064365255873,
+      "rf_edge_clearance_mm": 0.3384271165255873,
+      "hole_clearance_mm": 0.527633998721291
+    },
+    {
+      "index": 1390,
+      "side": "right",
+      "station_mm": 7.199999999999998,
+      "x_mm": 53.21726232336918,
+      "y_mm": 41.420135957386904,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200053221442746,
+      "rf_edge_clearance_mm": 0.33842600214427465,
+      "hole_clearance_mm": 0.5276340099513552
+    },
+    {
+      "index": 1391,
+      "side": "right",
+      "station_mm": 7.799999999999998,
+      "x_mm": 53.88862687290764,
+      "y_mm": 41.329208557038676,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6200043089463491,
+      "rf_edge_clearance_mm": 0.3384249889463491,
+      "hole_clearance_mm": 0.5276340224910294
+    },
+    {
+      "index": 1392,
+      "side": "right",
+      "station_mm": 8.142511846265185,
+      "x_mm": 54.27529911999999,
+      "y_mm": 41.315326340000006,
+      "offset_mm": 0.62,
+      "rf_center_distance_mm": 0.6199999999999974,
+      "rf_edge_clearance_mm": 0.3384206799999975,
+      "hole_clearance_mm": 0.23706136490681862
+    }
+  ],
+  "reused_stations": [
+    {
+      "side": "left",
+      "station_mm": 0.0,
+      "nearest_via_mm": 2.441242440510018,
+      "reason": "geometry_conflict_skipped"
+    },
+    {
+      "side": "left",
+      "station_mm": 0.6,
+      "nearest_via_mm": 1.8347277133623074,
+      "reason": "geometry_conflict_skipped"
+    },
+    {
+      "side": "left",
+      "station_mm": 8.142511846265185,
+      "nearest_via_mm": 0.29795532567249783,
+      "reason": "geometry_conflict_skipped"
+    },
+    {
+      "side": "right",
+      "station_mm": 0.0,
+      "nearest_via_mm": 1.0966484836071562,
+      "reason": "geometry_conflict_skipped"
+    },
+    {
+      "side": "right",
+      "station_mm": 1.7999999999999998,
+      "nearest_via_mm": 0.13175231640340837
+    },
+    {
+      "side": "right",
+      "station_mm": 2.4,
+      "nearest_via_mm": 0.15727429353976347
+    },
+    {
+      "side": "right",
+      "station_mm": 3.0,
+      "nearest_via_mm": 0.18822141310937418
+    },
+    {
+      "side": "right",
+      "station_mm": 3.6,
+      "nearest_via_mm": 0.04714487303434734
+    },
+    {
+      "side": "right",
+      "station_mm": 4.2,
+      "nearest_via_mm": 0.10917151475592812
+    }
+  ],
+  "status": "CANDIDATE_REQUIRES_NATIVE_DRC_AND_EM",
+  "production_authority": "NOT_AUTHORIZED"
+}

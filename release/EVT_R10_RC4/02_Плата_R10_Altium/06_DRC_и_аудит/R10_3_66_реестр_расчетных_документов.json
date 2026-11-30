@@ -1,0 +1,44 @@
+{
+  "schema": "R10-CALCULATION-DOCUMENT-REGISTER-001",
+  "revision": "R10.3.66",
+  "date": "2026-11-26",
+  "calculation_contract": {
+    "material": "Rogers RO3003G2",
+    "design_dk_at_77_ghz": 3.07,
+    "finished_outer_copper_mm": 0.045,
+    "nominal_stack_before_mask_and_finish_mm": 2.032,
+    "preliminary_rf50_width_mm": 0.27807
+  },
+  "artifacts": [
+    {
+      "path": "07_Расчеты_СВЧ/R10_расчет_импеданса.json",
+      "size_bytes": 20197,
+      "sha256": "41B228ADB78C13BE2A3551D7F06412A7BCE5F34FCE4C9D68CCBB966D0647ADC6",
+      "qa": "PASS"
+    },
+    {
+      "path": "07_Расчеты_СВЧ/R10_расчет_импеданса.xlsx",
+      "size_bytes": 18068,
+      "sha256": "67D121B348DF614DA545948E54CC5DA8C5D3B695FC1817172864006E24D7434E",
+      "qa": "PASS_FORMULA_SCAN_ZERO_ERRORS_AND_ALL_SIX_SHEETS_VISUALLY_REVIEWED"
+    },
+    {
+      "path": "07_Расчеты_СВЧ/R10_расчет_импеданса.docx",
+      "size_bytes": 53947,
+      "sha256": "3A83EE2FD827141F64959CECA46D5E94298731FD78D9453E95CF1D7EBCC95A85",
+      "qa": "PASS_STYLE_POLICY_AND_ALL_EIGHT_PAGES_VISUALLY_REVIEWED"
+    }
+  ],
+  "stale_value_scan": {
+    "patterns": [
+      "R10.3.37",
+      "0.27217",
+      "0.2962",
+      "RO3003G2 associated with Dk 3.16"
+    ],
+    "matches_in_current_json_xlsx_docx_and_builders": 0,
+    "result": "PASS"
+  },
+  "manufacturing_readiness": "NOT_RELEASED",
+  "production_authority": "NOT_AUTHORIZED"
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "R10.3.66-NATIVE-ECO-PREVIEW-001",
+  "revision": "R10.3.66",
+  "prepared_local": "2026-11-29T12:35:40+03:00",
+  "altium_version": "26.11.1",
+  "project": "RADAR_D79_24V_R10_3_66_EQUIVALENCE.PrjPcb",
+  "pcb_document": "RADAR_D79_POWER_24V_v0.9.3.66_R10_3_66_RO3003G2_DK_CONTRACT_NATIVE.PcbDoc",
+  "source_report": "R10_3_66_native_ECO_preview_2026-11-29.XLS",
+  "report_pages": 38,
+  "status": "VALIDATED_NOT_EXECUTED",
+  "validation_observation": "Altium Validate Changes completed with green Check status indicators for the populated preview actions. No execution was performed.",
+  "change_counts": {
+    "total_actions": 1492,
+    "remove_nets": 7,
+    "change_component_design_item_id": 300,
+    "change_component_libraries": 304,
+    "change_component_descriptions": 178,
+    "change_component_footprints": 179,
+    "change_component_comments": 304,
+    "add_nets": 176,
+    "add_pins_to_nets": 11,
+    "change_component_type": 1,
+    "change_net_names": 1,
+    "add_component_classes": 31
+  },
+  "removed_net_names": [
+    "TI_MSS_SPIB_CS0",
+    "TI_MSS_SPIB_MISO",
+    "TI_NetR3_2",
+    "TI_NetR31_2",
+    "TI_NetR380_2",
+    "TI_NetR381_2",
+    "TI_PMIC_CLK"
+  ],
+  "reviewed_alias_intent": {
+    "TI_NetR3_2": "TI_MSS_I2CA_SCL",
+    "TI_NetR31_2": "TI_MSS_I2CA_SDA",
+    "TI_NetR380_2": "TI_PMIC_SPI_CLK",
+    "TI_NetR381_2": "TI_PMIC_SPI_MOSI",
+    "TI_MSS_SPIB_MISO": "TI_PMIC_SPI_MISO",
+    "TI_MSS_SPIB_CS0": "TI_PMIC_SPI_CS0",
+    "TI_PMIC_CLK": "TI_SOP2_PMIC_CLK"
+  },
+  "add_pins_to_nets": [
+    "JUSB1-7 to GND",
+    "JUSB1-8 to GND",
+    "RAD_R75-1 to TI_SOP2_PMIC_CLK",
+    "RAD_U29-R8 to TI_MSS_I2CA_SDA",
+    "RAD_U29-T13 to TI_PMIC_SPI_CLK",
+    "RAD_U29-U9 to TI_MSS_I2CA_SCL",
+    "RAD_U29-U13 to TI_PMIC_SPI_MISO",
+    "RAD_U29-U14 to TI_PMIC_SPI_CS0",
+    "RAD_U29-V12 to TI_PMIC_SPI_MOSI",
+    "U8-7 to GND",
+    "U8-23 to GND"
+  ],
+  "net_name_change": "TI_NetR4_2 -> NetRAD_U2_7",
+  "execution_decision": {
+    "executed": false,
+    "reason": "The preview includes 1492 actions, including 176 added nets, 11 pin-to-net additions and broad component metadata changes. Applying the complete set without an item-by-item scope decision could alter the released native PCB beyond the seven reviewed alias repairs.",
+    "required_before_execution": [
+      "Separate intentional electrical synchronization actions from metadata-only changes",
+      "Review all 176 added nets and the 11 pin-to-net additions against the approved schematic and PCB connectivity",
+      "Execute only an approved subset on a new controlled revision",
+      "Repeat native compile, DRC, unrouted check and electrical equivalence after execution"
+    ]
+  },
+  "independent_evidence": {
+    "native_compile": "PASS, 0 errors, 9 reviewed warnings",
+    "deterministic_r9_r10_topology_equivalence": "PASS",
+    "pcb_native_drc": "PASS, 0 warnings, 0 violations, 0 unrouted"
+  },
+  "manufacturing_readiness": "NOT_RELEASED",
+  "production_authority": "NOT_AUTHORIZED"
+}

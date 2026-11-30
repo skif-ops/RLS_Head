@@ -1,0 +1,105 @@
+{
+  "schema": "R10-DIGITAL-CLOSURE-PYTHON-TESTS-001",
+  "date": "2026-11-28",
+  "runner": "plain Python test-function runner; tests use only zero-argument functions and native assertions",
+  "counts": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "elapsed_s": 0.343814,
+  "tests": [
+    {
+      "file": "tests/python/test_protocol.py",
+      "test": "test_crc32c_golden",
+      "result": "PASS",
+      "elapsed_s": 3.6e-05
+    },
+    {
+      "file": "tests/python/test_protocol.py",
+      "test": "test_empty_hil_frame",
+      "result": "PASS",
+      "elapsed_s": 6e-05
+    },
+    {
+      "file": "tests/python/test_protocol.py",
+      "test": "test_hil_frame_wire_size_and_crc",
+      "result": "PASS",
+      "elapsed_s": 0.000358
+    },
+    {
+      "file": "tests/python/test_protocol.py",
+      "test": "test_targetstate_crc_rejection",
+      "result": "PASS",
+      "elapsed_s": 0.000576
+    },
+    {
+      "file": "tests/python/test_protocol.py",
+      "test": "test_targetstate_decode_contract",
+      "result": "PASS",
+      "elapsed_s": 0.000393
+    },
+    {
+      "file": "tests/python/test_evt_visualizer.py",
+      "test": "test_demo_packet_contains_visualization_fields",
+      "result": "PASS",
+      "elapsed_s": 0.009098
+    },
+    {
+      "file": "tests/python/test_evt_visualizer.py",
+      "test": "test_fragmented_targetstate_stream",
+      "result": "PASS",
+      "elapsed_s": 0.008728
+    },
+    {
+      "file": "tests/python/test_evt_visualizer.py",
+      "test": "test_stream_resynchronizes_after_corrupt_packet",
+      "result": "PASS",
+      "elapsed_s": 0.001678
+    },
+    {
+      "file": "tests/python/test_evt_visualizer.py",
+      "test": "test_tracking_twin_has_one_target_and_resonance_margin",
+      "result": "PASS",
+      "elapsed_s": 0.186873
+    },
+    {
+      "file": "tests/python/test_evt_digital_twin_windows.py",
+      "test": "test_default_scenario_has_configurable_rcs_and_speed",
+      "result": "PASS",
+      "elapsed_s": 6e-05
+    },
+    {
+      "file": "tests/python/test_evt_digital_twin_windows.py",
+      "test": "test_engine_emits_valid_targetstate_for_every_enabled_target",
+      "result": "PASS",
+      "elapsed_s": 0.001529
+    },
+    {
+      "file": "tests/python/test_evt_digital_twin_windows.py",
+      "test": "test_larger_rcs_increases_snr_at_equal_range",
+      "result": "PASS",
+      "elapsed_s": 0.000509
+    },
+    {
+      "file": "tests/python/test_evt_digital_twin_windows.py",
+      "test": "test_rcs_gain_is_ten_db_per_decade",
+      "result": "PASS",
+      "elapsed_s": 4e-06
+    },
+    {
+      "file": "tests/python/test_evt_digital_twin_windows.py",
+      "test": "test_scenario_json_round_trip",
+      "result": "PASS",
+      "elapsed_s": 0.006919
+    },
+    {
+      "file": "tests/python/test_evt_digital_twin_windows.py",
+      "test": "test_tcp_server_streams_raw_targetstate_packets",
+      "result": "PASS",
+      "elapsed_s": 0.057366
+    }
+  ],
+  "result": "PASS",
+  "production_authority": "NOT_AUTHORIZED"
+}

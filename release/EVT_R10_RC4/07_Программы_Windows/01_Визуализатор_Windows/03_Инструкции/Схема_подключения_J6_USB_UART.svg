@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <rect width="1400" height="820" fill="white"/>
+  <style>
+    text { font-family: 'Times New Roman', serif; fill: #000; }
+    .title { font-size: 34px; font-weight: bold; }
+    .label { font-size: 25px; }
+    .small { font-size: 21px; }
+    .box { fill: #f5f8fa; stroke: #1f2933; stroke-width: 3; }
+    .wire { stroke: #1f2933; stroke-width: 5; fill: none; }
+    .optional { stroke-dasharray: 15 12; }
+    .danger { fill: #8b0000; font-weight: bold; }
+  </style>
+  <text x="700" y="55" text-anchor="middle" class="title">Схема подключения EVT SYS CARRIER к USB UART TTL 3,3 В</text>
+  <rect x="80" y="130" width="460" height="500" rx="12" class="box"/>
+  <text x="310" y="185" text-anchor="middle" class="title">EVT SYS CARRIER</text>
+  <text x="120" y="275" class="label">J6.1  GND</text>
+  <text x="120" y="375" class="label">J6.2  HOST UART1 TX</text>
+  <text x="120" y="475" class="label">J6.3  HOST UART1 RX</text>
+  <text x="120" y="570" class="label">J1  питание 12 В</text>
+  <rect x="860" y="130" width="460" height="500" rx="12" class="box"/>
+  <text x="1090" y="185" text-anchor="middle" class="title">USB UART адаптер</text>
+  <text x="900" y="275" class="label">GND</text>
+  <text x="900" y="375" class="label">RX</text>
+  <text x="900" y="475" class="label">TX  опция</text>
+  <text x="900" y="570" class="label danger">VCC  3V3  5V не подключать</text>
+  <path d="M 540 268 L 860 268" class="wire"/>
+  <path d="M 540 368 L 860 368" class="wire"/>
+  <path d="M 860 468 L 540 468" class="wire optional"/>
+  <polygon points="850,255 880,268 850,281" fill="#1f2933"/>
+  <polygon points="850,355 880,368 850,381" fill="#1f2933"/>
+  <polygon points="550,455 520,468 550,481" fill="#1f2933"/>
+  <text x="700" y="315" text-anchor="middle" class="small">общая земля</text>
+  <text x="700" y="415" text-anchor="middle" class="small">телеметрия платы в компьютер</text>
+  <text x="700" y="515" text-anchor="middle" class="small">обратный канал не используется программой</text>
+  <rect x="80" y="680" width="1240" height="80" rx="8" fill="#fff4e5" stroke="#8b0000" stroke-width="3"/>
+  <text x="700" y="730" text-anchor="middle" class="label danger">Плату питать отдельно через J1. Питание с USB UART адаптера запрещено.</text>
+</svg>

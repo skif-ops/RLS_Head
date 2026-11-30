@@ -1,0 +1,189 @@
+{
+  "schema": "R10-RF-GEOMETRY-AUDIT-001",
+  "revision": "R10.3.66",
+  "source": "hardware/radar/altium/RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK/01_Исходник_Altium/RADAR_D79_POWER_24V_v0.9.3.66_R10_3_66_RO3003G2_DK_CONTRACT_ASCII.PcbDoc",
+  "band_ghz": {
+    "minimum": 76,
+    "nominal": 78.5,
+    "maximum": 81
+  },
+  "stack": {
+    "dielectric": "RO3003G2",
+    "dielectric_thickness_mm": 0.127,
+    "design_dk_at_77_ghz": 3.07,
+    "top_finished_copper_mm": 0.045,
+    "reference_layer": "MID1 / RF_GND"
+  },
+  "production_authority": "NOT_AUTHORIZED",
+  "method_limitations": [
+    "Geometry audit uses PCB primitives and does not replace 2D or 3D electromagnetic simulation.",
+    "Open-microstrip impedances are zero-thickness screening values only because the actual layout includes finite copper thickness, coplanar ground, launches, bends, radiators and local clearances.",
+    "A DRC pass cannot validate impedance, return loss, radiation pattern or antenna efficiency."
+  ],
+  "guided_wavelength_screen_mm": {
+    "minimum": 2.524485217739026,
+    "nominal": 2.4440875993396936,
+    "maximum": 2.3686527968909377
+  },
+  "open_microstrip_width_screen": [
+    {
+      "width_mm": 0.1016,
+      "open_microstrip_impedance_ohm": 91.97212493814949,
+      "effective_dk": 2.2954060000000003
+    },
+    {
+      "width_mm": 0.21336,
+      "open_microstrip_impedance_ohm": 63.521161703077965,
+      "effective_dk": 2.3977036632961144
+    },
+    {
+      "width_mm": 0.2134,
+      "open_microstrip_impedance_ohm": 63.5144330478687,
+      "effective_dk": 2.397733485259387
+    }
+  ],
+  "counts": {
+    "rf_tracks": 503,
+    "rf_arcs": 42,
+    "rf_primitives": 545,
+    "bends": 384,
+    "sharp_bends_80_plus": 0,
+    "close_parallel_pairs": 96,
+    "same_net_close_parallel_pairs": 96,
+    "cross_net_close_parallel_pairs": 0,
+    "width_transitions": 0,
+    "foreign_via_risks_below_0_5_mm": 0,
+    "ground_vias_reaching_rf_gnd": 742
+  },
+  "per_net": [
+    {
+      "net": "TI_RX1",
+      "track_count": 63,
+      "arc_count": 4,
+      "primitive_count": 67,
+      "total_length_mm": 37.56408769664891,
+      "widths_mm": "0.21336;0.21340;0.10160",
+      "sharp_bends_80_plus": 0,
+      "bends_40_to_80": 48,
+      "width_transitions": 0,
+      "junctions_not_degree_2": 24,
+      "same_net_close_parallel_pairs": 12,
+      "cross_net_close_parallel_pairs": 0,
+      "worst_nearest_ground_via_mm": 11.816650356365932,
+      "foreign_vias_below_0_5_mm": 0
+    },
+    {
+      "net": "TI_RX2",
+      "track_count": 62,
+      "arc_count": 6,
+      "primitive_count": 68,
+      "total_length_mm": 37.58028018878378,
+      "widths_mm": "0.21336;0.21340;0.10160",
+      "sharp_bends_80_plus": 0,
+      "bends_40_to_80": 48,
+      "width_transitions": 0,
+      "junctions_not_degree_2": 20,
+      "same_net_close_parallel_pairs": 12,
+      "cross_net_close_parallel_pairs": 0,
+      "worst_nearest_ground_via_mm": 13.009973130965975,
+      "foreign_vias_below_0_5_mm": 0
+    },
+    {
+      "net": "TI_RX3",
+      "track_count": 62,
+      "arc_count": 6,
+      "primitive_count": 68,
+      "total_length_mm": 37.58028018878379,
+      "widths_mm": "0.21336;0.21340;0.10160",
+      "sharp_bends_80_plus": 0,
+      "bends_40_to_80": 48,
+      "width_transitions": 0,
+      "junctions_not_degree_2": 20,
+      "same_net_close_parallel_pairs": 12,
+      "cross_net_close_parallel_pairs": 0,
+      "worst_nearest_ground_via_mm": 13.345315836393954,
+      "foreign_vias_below_0_5_mm": 0
+    },
+    {
+      "net": "TI_RX4",
+      "track_count": 63,
+      "arc_count": 4,
+      "primitive_count": 67,
+      "total_length_mm": 37.56408769664891,
+      "widths_mm": "0.21336;0.21340;0.10160",
+      "sharp_bends_80_plus": 0,
+      "bends_40_to_80": 48,
+      "width_transitions": 0,
+      "junctions_not_degree_2": 24,
+      "same_net_close_parallel_pairs": 12,
+      "cross_net_close_parallel_pairs": 0,
+      "worst_nearest_ground_via_mm": 14.62345568949087,
+      "foreign_vias_below_0_5_mm": 0
+    },
+    {
+      "net": "TI_TX1",
+      "track_count": 66,
+      "arc_count": 9,
+      "primitive_count": 75,
+      "total_length_mm": 60.40572607881711,
+      "widths_mm": "0.21336;0.21340;0.10160",
+      "sharp_bends_80_plus": 0,
+      "bends_40_to_80": 48,
+      "width_transitions": 0,
+      "junctions_not_degree_2": 18,
+      "same_net_close_parallel_pairs": 12,
+      "cross_net_close_parallel_pairs": 0,
+      "worst_nearest_ground_via_mm": 11.677973459255997,
+      "foreign_vias_below_0_5_mm": 0
+    },
+    {
+      "net": "TI_TX2",
+      "track_count": 63,
+      "arc_count": 5,
+      "primitive_count": 68,
+      "total_length_mm": 60.40798470174764,
+      "widths_mm": "0.21336;0.21340;0.10160",
+      "sharp_bends_80_plus": 0,
+      "bends_40_to_80": 48,
+      "width_transitions": 0,
+      "junctions_not_degree_2": 18,
+      "same_net_close_parallel_pairs": 12,
+      "cross_net_close_parallel_pairs": 0,
+      "worst_nearest_ground_via_mm": 10.030620364489913,
+      "foreign_vias_below_0_5_mm": 0
+    },
+    {
+      "net": "TI_TX3",
+      "track_count": 63,
+      "arc_count": 5,
+      "primitive_count": 68,
+      "total_length_mm": 60.41409123735497,
+      "widths_mm": "0.21336;0.21340;0.10160",
+      "sharp_bends_80_plus": 0,
+      "bends_40_to_80": 48,
+      "width_transitions": 0,
+      "junctions_not_degree_2": 18,
+      "same_net_close_parallel_pairs": 12,
+      "cross_net_close_parallel_pairs": 0,
+      "worst_nearest_ground_via_mm": 7.178562840976745,
+      "foreign_vias_below_0_5_mm": 0
+    },
+    {
+      "net": "TI_TX4",
+      "track_count": 61,
+      "arc_count": 3,
+      "primitive_count": 64,
+      "total_length_mm": 60.43243688096692,
+      "widths_mm": "0.21336;0.21340;0.10160",
+      "sharp_bends_80_plus": 0,
+      "bends_40_to_80": 48,
+      "width_transitions": 0,
+      "junctions_not_degree_2": 18,
+      "same_net_close_parallel_pairs": 12,
+      "cross_net_close_parallel_pairs": 0,
+      "worst_nearest_ground_via_mm": 4.650525337809298,
+      "foreign_vias_below_0_5_mm": 0
+    }
+  ],
+  "disposition": "PASS_GEOMETRY_SCREEN_REQUIRES_EM_VALIDATION"
+}

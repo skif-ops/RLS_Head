@@ -1,0 +1,25 @@
+{
+  "schema": "tracking-only-interface-verification-v1",
+  "status": "PASS",
+  "checks": {
+    "single_device_to_host_message": true,
+    "wire_layout_bytes": 200,
+    "field_count": 38,
+    "python_decoder_key_count": 34,
+    "synthetic_packet_bytes": 200,
+    "crc_corruption_rejected": true,
+    "prohibited_output_fields_found": []
+  },
+  "findings": [],
+  "source_hashes": {
+    "03_Машинные_контракты/targetstate_v1_contract.json": "999488a7a3635ea8eb7b0f47de23c5687f5a8b7139193a511195496bfbe94bd7",
+    "02_Исходный_код/include/rls/hil_r1.h": "4f7ce16bf25c0ef8c0d4534e4c23638ae53860311c5365f84eefc30dea03a3ff",
+    "02_Исходный_код/tools/hil_host/targetstate.py": "560a64d9b21c5d01e8c10935b83f999e598eb4a493b75e6c8245bbbdb6913583",
+    "02_Исходный_код/tools/hil_host/protocol.py": "dd5417c7cfc2421b43e0d4c725315ed134405db1afa86c308ce72c686e5e7fb5"
+  },
+  "limitations": [
+    "No AWR2944P application image is included or verified.",
+    "No hardware UART or CAN-FD bench test is represented by this result.",
+    "Production authority remains NOT_AUTHORIZED."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Три объекта с разной ЭПР",
+  "update_hz": 12.5,
+  "maximum_range_m": 3000.0,
+  "range_noise_m": 0.35,
+  "angle_noise_deg": 0.08,
+  "snr_noise_db": 0.25,
+  "random_seed": 216,
+  "loop_targets": true,
+  "targets": [
+    {
+      "track_id": 1,
+      "name": "Малая ЭПР",
+      "enabled": true,
+      "rcs_m2": 0.01,
+      "speed_kmh": 130.0,
+      "initial_range_m": 350.0,
+      "initial_azimuth_deg": -25.0,
+      "initial_elevation_deg": 2.0,
+      "course_deg": 165.0,
+      "vertical_speed_m_s": 0.0,
+      "maneuver": "straight",
+      "maneuver_amplitude_deg": 0.0,
+      "maneuver_period_s": 10.0
+    },
+    {
+      "track_id": 2,
+      "name": "Средняя ЭПР",
+      "enabled": true,
+      "rcs_m2": 0.1,
+      "speed_kmh": 160.0,
+      "initial_range_m": 500.0,
+      "initial_azimuth_deg": 0.0,
+      "initial_elevation_deg": 5.0,
+      "course_deg": 180.0,
+      "vertical_speed_m_s": 1.0,
+      "maneuver": "weave",
+      "maneuver_amplitude_deg": 12.0,
+      "maneuver_period_s": 9.0
+    },
+    {
+      "track_id": 3,
+      "name": "Большая ЭПР",
+      "enabled": true,
+      "rcs_m2": 1.0,
+      "speed_kmh": 190.0,
+      "initial_range_m": 700.0,
+      "initial_azimuth_deg": 28.0,
+      "initial_elevation_deg": 8.0,
+      "course_deg": -165.0,
+      "vertical_speed_m_s": -1.0,
+      "maneuver": "circle",
+      "maneuver_amplitude_deg": 0.0,
+      "maneuver_period_s": 24.0
+    }
+  ],
+  "scenario_version": 1
+}
