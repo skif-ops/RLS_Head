@@ -1,0 +1,148 @@
+{
+  "schema": "ALTIUM-ASCII-EXCELLON-ROUNDTRIP-001",
+  "source": "release\\r76_export\\RADAR_R10_3_76_ASCII.PcbDoc",
+  "coordinate_resolution_mm": "0.0001",
+  "round_hole_layer_pair_count": 16,
+  "source_round_hole_count": 1451,
+  "exported_round_hole_count": 1451,
+  "source_slot_count": 2,
+  "exported_slot_count": 2,
+  "layer_pairs": [
+    {
+      "file": "R10_3_76_L2_MID1-L3_MID5_PLATED_ROUND.TXT",
+      "source_hole_count": 9,
+      "exported_hole_count": 9,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L5_MID2-L6_MID3_PLATED_ROUND.TXT",
+      "source_hole_count": 4,
+      "exported_hole_count": 4,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L6_MID3-L7_MID7_PLATED_ROUND.TXT",
+      "source_hole_count": 2,
+      "exported_hole_count": 2,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L3_MID5-L6_MID3_PLATED_ROUND.TXT",
+      "source_hole_count": 1,
+      "exported_hole_count": 1,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L3_MID5-L4_MID6_PLATED_ROUND.TXT",
+      "source_hole_count": 7,
+      "exported_hole_count": 7,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L4_MID6-L10_BOTTOM_PLATED_ROUND.TXT",
+      "source_hole_count": 3,
+      "exported_hole_count": 3,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L4_MID6-L5_MID2_PLATED_ROUND.TXT",
+      "source_hole_count": 4,
+      "exported_hole_count": 4,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L4_MID6-L7_MID7_PLATED_ROUND.TXT",
+      "source_hole_count": 2,
+      "exported_hole_count": 2,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L7_MID7-L10_BOTTOM_PLATED_ROUND.TXT",
+      "source_hole_count": 1,
+      "exported_hole_count": 1,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L7_MID7-L8_MID8_PLATED_ROUND.TXT",
+      "source_hole_count": 2,
+      "exported_hole_count": 2,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L8_MID8-L10_BOTTOM_PLATED_ROUND.TXT",
+      "source_hole_count": 139,
+      "exported_hole_count": 139,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L8_MID8-L9_MID4_PLATED_ROUND.TXT",
+      "source_hole_count": 2,
+      "exported_hole_count": 2,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L1_TOP-L10_BOTTOM_PLATED_ROUND.TXT",
+      "source_hole_count": 508,
+      "exported_hole_count": 508,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L1_TOP-L2_MID1_PLATED_ROUND.TXT",
+      "source_hole_count": 30,
+      "exported_hole_count": 30,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L1_TOP-L3_MID5_PLATED_ROUND.TXT",
+      "source_hole_count": 735,
+      "exported_hole_count": 735,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "R10_3_76_L1_TOP-L4_MID6_PLATED_ROUND.TXT",
+      "source_hole_count": 2,
+      "exported_hole_count": 2,
+      "missing_hole_count": 0,
+      "extra_hole_count": 0,
+      "status": "PASS"
+    }
+  ],
+  "slots": {
+    "file": "R10_3_76_L1_TOP-L10_BOTTOM_PLATED_SLOTS.TXT",
+    "source_slot_count": 2,
+    "exported_slot_count": 2,
+    "status": "PASS"
+  },
+  "status": "PASS",
+  "limitation": "Проверка подтверждает сохранение геометрии исходного PcbDoc. CAM-проверка фабрики остается обязательной."
+}

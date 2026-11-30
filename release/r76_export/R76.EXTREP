@@ -1,0 +1,26 @@
+------------------------------------------------------------------------------------------
+Gerber File Extension Report For: R76.GBR   30.11.2026  10:46:31
+------------------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------------------
+Layer Extension     Layer Description                      
+------------------------------------------------------------------------------------------
+.gbr                Top Layer                               
+.gbr                RF_GND                                  
+.gbr                SIG_A0                                  
+.gbr                SIG_A1                                  
+.gbr                PWR_A                                   
+.gbr                PWR_B                                   
+.gbr                SIG_B1                                  
+.gbr                SIG_B0                                  
+.gbr                DIGITAL_GND                             
+.gbr                Bottom Layer                            
+.gbr                Top Overlay                             
+.gbr                Bottom Overlay                          
+.gbr                Top Solder                              
+.gbr                Bottom Solder                           
+.gbr                Top Paste                               
+.gbr                Bottom Paste                            
+.gbr                Profile                                 
+------------------------------------------------------------------------------------------

@@ -1,0 +1,216 @@
+{
+  "schema": "R10.3.76-INDEPENDENT-COPPER-AUDIT-001",
+  "status": "PASS_STATIC_SCREEN",
+  "source": {
+    "path": "C:\\Users\\skifn\\.codex\\.chatgpt-projects\\g-p-6a9feb917c48819182ec25e1ef55310c\\RLS_Head-git\\hardware\\radar\\altium\\RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK\\01_Исходник_Altium\\RADAR_D79_POWER_24V_v0.9.3.72_R10_3_72_RF_MICROVIA_FENCE_ASCII.PcbDoc",
+    "sha256": "55C96EEF4C8E699102E37168A4D815EBB1FED21EFEDCABA35DDD36438CE6AB80"
+  },
+  "candidate": {
+    "path": "C:\\Users\\skifn\\.codex\\.chatgpt-projects\\g-p-6a9feb917c48819182ec25e1ef55310c\\RLS_Head-git\\hardware\\radar\\altium\\RADAR_D79_v0.9.0_R10_ENGINEERING_REWORK\\01_Исходник_Altium\\RADAR_D79_POWER_24V_v0.9.3.76_R10_3_76_NATIVE_DRC_CLOSURE_ASCII.PcbDoc",
+    "sha256": "BB62218ADEF3196321CF3D1A99153075F79C994A1C9DDE5DADD562E8169125E6"
+  },
+  "change_scope": {
+    "added_tracks": 121,
+    "added_vias": 43,
+    "removed_tracks": [
+      2497,
+      2597,
+      5094,
+      5095
+    ],
+    "changed_pad_nets": {
+      "JUSB1-7": "GND",
+      "JUSB1-8": "GND",
+      "RAD_R75-1": "TI_SOP2_PMIC_CLK",
+      "RAD_U29-R8": "TI_MSS_I2CA_SDA",
+      "RAD_U29-T13": "TI_PMIC_SPI_CLK",
+      "RAD_U29-U13": "TI_PMIC_SPI_MISO",
+      "RAD_U29-U14": "TI_PMIC_SPI_CS0",
+      "RAD_U29-U9": "TI_MSS_I2CA_SCL",
+      "RAD_U29-V12": "TI_PMIC_SPI_MOSI",
+      "U8-23": "GND",
+      "U8-7": "GND"
+    },
+    "retained_alias_nets": [
+      "TI_MSS_SPIB_CS0",
+      "TI_MSS_SPIB_MISO",
+      "TI_NetR31_2",
+      "TI_NetR380_2",
+      "TI_NetR381_2",
+      "TI_NetR3_2",
+      "TI_PMIC_CLK"
+    ]
+  },
+  "connectivity": {
+    "Pad:RAD_U29-R8": {
+      "net": "TI_MSS_I2CA_SDA",
+      "connected_primitive_count": 114,
+      "connected_pads": [
+        "Pad:RAD_R277-1",
+        "Pad:RAD_R29-2",
+        "Pad:RAD_R35-2",
+        "Pad:RAD_R59-2",
+        "Pad:RAD_R62-2",
+        "Pad:RAD_U29-R8"
+      ],
+      "pass": true
+    },
+    "Pad:RAD_U29-U9": {
+      "net": "TI_MSS_I2CA_SCL",
+      "connected_primitive_count": 77,
+      "connected_pads": [
+        "Pad:RAD_R27-2",
+        "Pad:RAD_R276-1",
+        "Pad:RAD_R33-2",
+        "Pad:RAD_R57-2",
+        "Pad:RAD_R58-2",
+        "Pad:RAD_U29-U9"
+      ],
+      "pass": true
+    },
+    "Pad:RAD_U29-U14": {
+      "net": "TI_PMIC_SPI_CS0",
+      "connected_primitive_count": 39,
+      "connected_pads": [
+        "Pad:RAD_R190-1",
+        "Pad:RAD_U29-U14"
+      ],
+      "pass": true
+    },
+    "Pad:RAD_U29-V12": {
+      "net": "TI_PMIC_SPI_MOSI",
+      "connected_primitive_count": 27,
+      "connected_pads": [
+        "Pad:RAD_R186-2",
+        "Pad:RAD_U29-V12"
+      ],
+      "pass": true
+    },
+    "Pad:RAD_R75-1": {
+      "net": "TI_SOP2_PMIC_CLK",
+      "connected_primitive_count": 29,
+      "connected_pads": [
+        "Pad:RAD_R218-2",
+        "Pad:RAD_R299-1",
+        "Pad:RAD_R75-1"
+      ],
+      "pass": true
+    },
+    "Pad:RAD_U29-T13": {
+      "net": "TI_PMIC_SPI_CLK",
+      "connected_primitive_count": 18,
+      "connected_pads": [
+        "Pad:RAD_R63-2",
+        "Pad:RAD_U29-T13"
+      ],
+      "pass": true
+    },
+    "Pad:RAD_U29-U13": {
+      "net": "TI_PMIC_SPI_MISO",
+      "connected_primitive_count": 23,
+      "connected_pads": [
+        "Pad:RAD_R193-2",
+        "Pad:RAD_U29-U13"
+      ],
+      "pass": true
+    }
+  },
+  "route_summary": [
+    {
+      "source": "RAD_U29-T13",
+      "net": "TI_PMIC_SPI_CLK",
+      "layers": [
+        "MID3",
+        "BOTTOM"
+      ],
+      "point_count": 12
+    },
+    {
+      "source": "RAD_U29-U14",
+      "net": "TI_PMIC_SPI_CS0",
+      "layers": [
+        "TOP",
+        "MID4",
+        "TOP"
+      ],
+      "point_count": 24
+    },
+    {
+      "source": "RAD_U29-U13",
+      "net": "TI_PMIC_SPI_MISO",
+      "layers": [
+        "TOP",
+        "MID3",
+        "BOTTOM"
+      ],
+      "point_count": 18
+    },
+    {
+      "source": "RAD_U29-V12",
+      "net": "TI_PMIC_SPI_MOSI",
+      "layers": [
+        "TOP",
+        "MID6",
+        "TOP"
+      ],
+      "point_count": 22
+    },
+    {
+      "source": "RAD_U29-R8",
+      "net": "TI_MSS_I2CA_SDA",
+      "layers": [
+        "TOP",
+        "MID5",
+        "BOTTOM"
+      ],
+      "point_count": 20
+    },
+    {
+      "source": "RAD_U29-U9",
+      "net": "TI_MSS_I2CA_SCL",
+      "layers": [
+        "TOP",
+        "MID6",
+        "BOTTOM"
+      ],
+      "point_count": 19
+    },
+    {
+      "source": "RAD_R75-1",
+      "net": "TI_SOP2_PMIC_CLK",
+      "layers": [
+        "MID5"
+      ],
+      "point_count": 14
+    }
+  ],
+  "microvia_spans": {
+    "MID1->MID5": 9,
+    "MID2->MID3": 4,
+    "MID3->MID7": 2,
+    "MID5->MID6": 7,
+    "MID6->MID2": 4,
+    "MID7->MID8": 2,
+    "MID8->MID4": 2,
+    "TOP->BOTTOM": 4,
+    "TOP->MID1": 9
+  },
+  "limitations": [
+    "Static clearance screen covers pads, tracks and vias; polygon copper is validated by native Altium DRC after repour.",
+    "Stacked and via-in-pad manufacturability requires written fabricator approval."
+  ],
+  "failures": {
+    "unexpected_removed": [],
+    "unexpected_changed": [],
+    "unexpected_added": [],
+    "pad_assignment_errors": {},
+    "unexpected_pad_changes": {},
+    "unexpected_net_removals": [],
+    "missing_alias_retention": [],
+    "connectivity_errors": [],
+    "clearance_violations": [],
+    "angle_violations": []
+  },
+  "native_validation_required": true,
+  "production_authority": "NOT_AUTHORIZED"
+}

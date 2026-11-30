@@ -197,9 +197,18 @@ def main() -> None:
             "schematic_sources": sum(name.lower().endswith(".schdoc") for name in names)
             >= 31,
             "gerber_x2": sum(name.lower().endswith(".gbr") for name in names) >= 17,
-            "drill": any("roundholes" in name.lower() and name.lower().endswith(".txt") for name in names),
+            "drill": any(
+                name.lower().endswith(".txt")
+                and ("roundholes" in name.lower() or "_plated_round" in name.lower())
+                for name in names
+            ),
             "pick_place_csv": any("pick place" in name.lower() and name.lower().endswith(".csv") for name in names),
-            "board_pdf": any("плата_r10_3_72_цветная.pdf" in name.lower() for name in names),
+            "board_pdf": any(
+                name.lower().endswith(".pdf")
+                and "плата_r10_3_" in name.lower()
+                and "цветн" in name.lower()
+                for name in names
+            ),
             "bom_csv": any("bom_позиционный_r10_3_72.csv" in name.lower() for name in names),
             "bom_xlsx": any("bom_закупка_и_стенд_r10_3_72.xlsx" in name.lower() for name in names),
             "stm32_target": all(any(name.lower().endswith(suffix) and "stm32" in name.lower() for name in names) for suffix in (".bin", ".hex", ".elf")),

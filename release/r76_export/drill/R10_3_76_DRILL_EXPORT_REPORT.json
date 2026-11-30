@@ -1,0 +1,215 @@
+{
+  "schema": "ALTIUM-ASCII-EXCELLON-EXPORT-001",
+  "source": "release\\r76_export\\RADAR_R10_3_76_ASCII.PcbDoc",
+  "source_revision": "R10_3_76",
+  "coordinate_format": "metric 4:4, trailing zero suppressed",
+  "plated_round_hole_count": 1451,
+  "plated_slot_count": 2,
+  "layer_pair_count": 16,
+  "generated": [
+    {
+      "file": "R10_3_76_L1_TOP-L2_MID1_PLATED_ROUND.TXT",
+      "start_layer": "TOP",
+      "start_layer_number": 1,
+      "end_layer": "MID1",
+      "end_layer_number": 2,
+      "hole_count": 30,
+      "tool_diameters_mm": [
+        "0.1000",
+        "0.1499"
+      ]
+    },
+    {
+      "file": "R10_3_76_L1_TOP-L3_MID5_PLATED_ROUND.TXT",
+      "start_layer": "TOP",
+      "start_layer_number": 1,
+      "end_layer": "MID5",
+      "end_layer_number": 3,
+      "hole_count": 735,
+      "tool_diameters_mm": [
+        "0.1499",
+        "0.1500"
+      ]
+    },
+    {
+      "file": "R10_3_76_L1_TOP-L4_MID6_PLATED_ROUND.TXT",
+      "start_layer": "TOP",
+      "start_layer_number": 1,
+      "end_layer": "MID6",
+      "end_layer_number": 4,
+      "hole_count": 2,
+      "tool_diameters_mm": [
+        "0.2000"
+      ]
+    },
+    {
+      "file": "R10_3_76_L1_TOP-L10_BOTTOM_PLATED_ROUND.TXT",
+      "start_layer": "TOP",
+      "start_layer_number": 1,
+      "end_layer": "BOTTOM",
+      "end_layer_number": 10,
+      "hole_count": 508,
+      "tool_diameters_mm": [
+        "0.1500",
+        "0.2000",
+        "0.2200",
+        "0.2300",
+        "0.2500",
+        "0.2800",
+        "0.3000",
+        "0.8500",
+        "0.9906",
+        "1.0200",
+        "3.0000"
+      ]
+    },
+    {
+      "file": "R10_3_76_L2_MID1-L3_MID5_PLATED_ROUND.TXT",
+      "start_layer": "MID1",
+      "start_layer_number": 2,
+      "end_layer": "MID5",
+      "end_layer_number": 3,
+      "hole_count": 9,
+      "tool_diameters_mm": [
+        "0.1000"
+      ]
+    },
+    {
+      "file": "R10_3_76_L3_MID5-L4_MID6_PLATED_ROUND.TXT",
+      "start_layer": "MID5",
+      "start_layer_number": 3,
+      "end_layer": "MID6",
+      "end_layer_number": 4,
+      "hole_count": 7,
+      "tool_diameters_mm": [
+        "0.1000"
+      ]
+    },
+    {
+      "file": "R10_3_76_L3_MID5-L6_MID3_PLATED_ROUND.TXT",
+      "start_layer": "MID5",
+      "start_layer_number": 3,
+      "end_layer": "MID3",
+      "end_layer_number": 6,
+      "hole_count": 1,
+      "tool_diameters_mm": [
+        "0.2000"
+      ]
+    },
+    {
+      "file": "R10_3_76_L4_MID6-L5_MID2_PLATED_ROUND.TXT",
+      "start_layer": "MID6",
+      "start_layer_number": 4,
+      "end_layer": "MID2",
+      "end_layer_number": 5,
+      "hole_count": 4,
+      "tool_diameters_mm": [
+        "0.1000"
+      ]
+    },
+    {
+      "file": "R10_3_76_L4_MID6-L7_MID7_PLATED_ROUND.TXT",
+      "start_layer": "MID6",
+      "start_layer_number": 4,
+      "end_layer": "MID7",
+      "end_layer_number": 7,
+      "hole_count": 2,
+      "tool_diameters_mm": [
+        "0.2000"
+      ]
+    },
+    {
+      "file": "R10_3_76_L4_MID6-L10_BOTTOM_PLATED_ROUND.TXT",
+      "start_layer": "MID6",
+      "start_layer_number": 4,
+      "end_layer": "BOTTOM",
+      "end_layer_number": 10,
+      "hole_count": 3,
+      "tool_diameters_mm": [
+        "0.2000",
+        "0.2500"
+      ]
+    },
+    {
+      "file": "R10_3_76_L5_MID2-L6_MID3_PLATED_ROUND.TXT",
+      "start_layer": "MID2",
+      "start_layer_number": 5,
+      "end_layer": "MID3",
+      "end_layer_number": 6,
+      "hole_count": 4,
+      "tool_diameters_mm": [
+        "0.1000"
+      ]
+    },
+    {
+      "file": "R10_3_76_L6_MID3-L7_MID7_PLATED_ROUND.TXT",
+      "start_layer": "MID3",
+      "start_layer_number": 6,
+      "end_layer": "MID7",
+      "end_layer_number": 7,
+      "hole_count": 2,
+      "tool_diameters_mm": [
+        "0.1000"
+      ]
+    },
+    {
+      "file": "R10_3_76_L7_MID7-L8_MID8_PLATED_ROUND.TXT",
+      "start_layer": "MID7",
+      "start_layer_number": 7,
+      "end_layer": "MID8",
+      "end_layer_number": 8,
+      "hole_count": 2,
+      "tool_diameters_mm": [
+        "0.1000"
+      ]
+    },
+    {
+      "file": "R10_3_76_L7_MID7-L10_BOTTOM_PLATED_ROUND.TXT",
+      "start_layer": "MID7",
+      "start_layer_number": 7,
+      "end_layer": "BOTTOM",
+      "end_layer_number": 10,
+      "hole_count": 1,
+      "tool_diameters_mm": [
+        "0.2500"
+      ]
+    },
+    {
+      "file": "R10_3_76_L8_MID8-L9_MID4_PLATED_ROUND.TXT",
+      "start_layer": "MID8",
+      "start_layer_number": 8,
+      "end_layer": "MID4",
+      "end_layer_number": 9,
+      "hole_count": 2,
+      "tool_diameters_mm": [
+        "0.1000"
+      ]
+    },
+    {
+      "file": "R10_3_76_L8_MID8-L10_BOTTOM_PLATED_ROUND.TXT",
+      "start_layer": "MID8",
+      "start_layer_number": 8,
+      "end_layer": "BOTTOM",
+      "end_layer_number": 10,
+      "hole_count": 139,
+      "tool_diameters_mm": [
+        "0.1500",
+        "0.2000",
+        "0.2500"
+      ]
+    },
+    {
+      "file": "R10_3_76_L1_TOP-L10_BOTTOM_PLATED_SLOTS.TXT",
+      "start_layer": "TOP",
+      "start_layer_number": 1,
+      "end_layer": "BOTTOM",
+      "end_layer_number": 10,
+      "slot_count": 2,
+      "tool_diameters_mm": [
+        "0.6000"
+      ]
+    }
+  ],
+  "status": "PASS_STATIC_EXPORT",
+  "limitation": "Factory CAM import and written approval remain required before manufacturing release."
+}
